@@ -1,0 +1,13 @@
+name = "Storm Survival"
+author = "sqwiziiy"
+version = "0.1.0-dev"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "44b49547fb9d3ff95f6fe579c9fff941f528c6d73a53999ec8a9092dcc1597d0"
+
+[versions]
+fabric = "0.19.5"
+minecraft = "1.20.1"

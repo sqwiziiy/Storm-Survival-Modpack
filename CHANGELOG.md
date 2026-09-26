@@ -1,0 +1,15 @@
+# Changelog
+
+## Unreleased
+
+Storm Survival is currently being assembled for its first `1.0.0` release.
+
+### Added
+- Initial packwiz source bootstrap from the authoritative Prism Launcher instance.
+- Exact Modrinth-backed metadata for the subset of installed mods matched during the initial audit.
+
+### Changed
+- None.
+
+### Fixed
+- None.

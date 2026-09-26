@@ -1,0 +1,15 @@
+useFahrenheit = false
+showDegreeSymbol = true
+position = "TOPRIGHT"
+debugOffsetX = 3
+debugOffsetY = 3
+scale = 0.5
+temperatureColorRange = "#3ab3da->#f9801d"
+globePosition = "BOTTOMCENTER"
+globeOffsetX = 0
+globeOffsetY = 50
+globeTextOffsetY = 90
+forceWaterBarPosition = false
+waterBarPosition = "BOTTOMCENTER"
+waterBarOffsetX = 96
+waterBarOffsetY = 50

@@ -1,0 +1,13 @@
+name = "Realistic Campfires"
+filename = "realistic-campfires-1.4.3+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ZEMQmiVU/versions/UMF8MnF3/realistic-campfires-1.4.3%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "8332ea7f360868beb6367354fc29b1bc5972e4e407d17caa9bdb6492a198303233a0c4661d5631613a8c0b1c80ce45139cebce84f43a6298d55803eceffda892"
+
+[update]
+[update.modrinth]
+mod-id = "ZEMQmiVU"
+version = "UMF8MnF3"

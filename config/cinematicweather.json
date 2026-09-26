@@ -1,0 +1,75 @@
+{
+  "performancePreset": "HIGH",
+
+  "windEnabled": true,
+  "windStrengthMultiplier": 1.5,
+  "windUpdateSpeed": 0.25,
+  "gustFrequency": 1.25,
+  "lockedWindStage": 0,
+
+  "gustParticlesEnabled": true,
+  "particleDensity": 1.25,
+  "gustVisibility": 0.85,
+  "particleSpawnRange": 72.0,
+  "particleMinScale": 0.08,
+  "particleMaxScale": 0.14,
+
+  "enableSmokePhysics": true,
+  "smokeWindInfluence": 1.0,
+
+  "enableDynamicRain": true,
+  "rainAngleStrength": 1.0,
+  "rainDensity": 0.8,
+
+  "enableCameraEffects": true,
+  "windSwayStrength": 0.8,
+  "stormShakeStrength": 0.8,
+
+  "enableStorms": true,
+  "stormFrequency": 0.4,
+  "stormDuration": 45.0,
+  "stormIntensity": 1.0,
+
+  "enableLeaves": true,
+  "enableDust": true,
+  "enableDebris": true,
+  "enableFlyingBlocks": true,
+
+  "leafDensityMultiplier": 0.12,
+  "leafMaxAgeFactor": 0.8,
+  "leafScaleMultiplier": 1.25,
+  "leafDistantDensityFactor": 0.3,
+  "leafStrayChance": 0.12,
+
+  "enableWeatherSounds": true,
+  "windVolume": 0.55,
+  "rainVolume": 0.75,
+  "thunderVolume": 1.0,
+  "enableLeafRustleSound": true,
+  "leafRustleVolume": 0.25,
+
+  "enableFog": false,
+  "fogDensity": 1.0,
+  "stormFogMultiplier": 1.2,
+  "fogAnimationSpeed": 1.0,
+  "fogColorTinting": true,
+
+  "enableGrassWind": false,
+  "grassWindUpdateInterval": 6,
+  "grassWindRange": 48.0,
+
+  "testMode": false,
+
+  "enableItemWindPush": true,
+  "enablePlayerWindPush": true,
+  "playerWindPushStrength": 0.45,
+  "playerWindPushMinStrength": 0.7,
+
+  "enableIndoorShelterEffects": true,
+  "enableShaderWind": true,
+  "enableRollingStones": true,
+
+  "enableBlockDestruction": false,
+
+  "maxParticleRenderDistance": 48.0
+}

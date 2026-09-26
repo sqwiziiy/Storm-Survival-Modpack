@@ -1,0 +1,37 @@
+.tools/
+dist/
+*.mrpack
+
+# Minecraft runtime and personal data
+saves/
+screenshots/
+logs/
+crash-reports/
+server-resource-packs/
+downloads/
+cache/
+assets/
+libraries/
+options.txt
+optionsof.txt
+servers.dat
+usercache.json
+usernamecache.json
+config/jade/usernamecache.json
+config/.puzzle_cache/
+launcher_accounts.json
+accounts.json
+*.lock
+*.log
+hs_err_pid*
+
+# Packwiz-generated local caches
+.cache/
+
+# Secrets and deployment-only files
+*.env
+server.properties
+whitelist.json
+ops.json
+banned-players.json
+banned-ips.json
