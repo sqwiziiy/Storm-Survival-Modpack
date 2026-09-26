@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "CHANGELOG.md"
-hash = "939e2b6dbfd999a51f46c75c0769f91e2780e5469a62e4417a90768a30a0a8a3"
+hash = "3e671a97cb800e3392b7144f90654d38013f3907816e25d9a707bd198007f933"
 
 [[files]]
 file = "LICENSE"
@@ -151,6 +151,10 @@ hash = "59b692e0194eec20f223a9ffbb4305b532b48e53b2393a29625f370f1845a61b"
 [[files]]
 file = "config/paxi/datapacks/storm-survival-farmland-compat-0.1.0+mc1.20.1.zip"
 hash = "0fee6f3d026e61fbfd45dbf5f4265bc71f2108e63edd23d5fe170f94cfb9399f"
+
+[[files]]
+file = "config/paxi/datapacks/storm-survival-runtime-compat-0.1.0+mc1.20.1.zip"
+hash = "530d7814f4191015cdb0937e3e937a283055f6201e2fc0eee8749d93fb3b1ec1"
 
 [[files]]
 file = "config/presencefootsteps/updater.json"
@@ -896,6 +900,34 @@ hash = "0088f34a07c40cc51d6c7a40053dfcd121be29d25861d2829c032b0f99ef0038"
 [[files]]
 file = "reports/PHASE-7-FINAL-CLEAN-IMPORT.md"
 hash = "266945d094ac675629b41a942f99ead1482c0317dc991a3911abbe1eb9523b87"
+
+[[files]]
+file = "reports/PHASE-8-CORN-EXPANSION-AUDIT.md"
+hash = "dcba47f9e04afdf856307af11b8838e51922bb4e65070906638be5b7213d2529"
+
+[[files]]
+file = "reports/PHASE-8-HORDE-NIGHTS-AUDIT.md"
+hash = "e881a40178010bdb9751a03665393be6629ea2d0c4612a70e4107f757f0d0495"
+
+[[files]]
+file = "reports/PHASE-8-IRIS-COMPLEMENTARY-AUDIT.md"
+hash = "0a4090418f884a2dc2dcbb489c0f37461ba075ea90cdc9f59a26d34537c9319d"
+
+[[files]]
+file = "reports/PHASE-8-MOONLIGHT-SHADER-AUDIT.md"
+hash = "f011ead8ea2f2bc5b5a5f43e4dcc9da84675f0a008e831ec380212e24c4f5ca0"
+
+[[files]]
+file = "reports/PHASE-8-NATURALIST-SOUND-AUDIT.md"
+hash = "dfcca59654138a00da14286c1b30d6c4c678543f69326e7553cd754d16dab4ae"
+
+[[files]]
+file = "reports/PHASE-8-RUNTIME-LOG-AUDIT.md"
+hash = "09bc700ad4e90fc2f97cf9cbda957ee7860dea16fa60ee8f76c1e83e2d0ebb99"
+
+[[files]]
+file = "reports/PHASE-8-TECTONIC-CIT-AUDIT.md"
+hash = "15a22e59401d762cc8389bbb388ad13db5df6f373e1b437f105bba3b5c73fa23"
 
 [[files]]
 file = "reports/POST-INVENTORY-CLEANUP-TODO.md"
