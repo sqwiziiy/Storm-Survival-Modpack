@@ -214,7 +214,7 @@ hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
 
 [[files]]
 file = "docs/MANUAL_OR_EXTERNAL_CONTENT.md"
-hash = "33233f7978f1b4056f7305d9eeb1e6fe5b5323e4d7b602978822f07c99e2eccc"
+hash = "c1996b906cc707f53d36c5de2910c055221fca63a09dce64cd236389d5c6fe01"
 
 [[files]]
 file = "docs/MODRINTH_DRAFT.md"
@@ -226,7 +226,7 @@ hash = "e58a2ad0f6d248eb98b714880d04def1af52abd746ebccb4e086a49030641e10"
 
 [[files]]
 file = "docs/RELEASE_CHECKLIST.md"
-hash = "d3bad680678d7a86473e7669f49f6f57f0608b8e009046c5d4b3e6d5a5b48f39"
+hash = "1a83fc5ccffef3d4ed79d7ee53e4561ce57b6ba3c5ebfd0437ba65e2015377cf"
 
 [[files]]
 file = "docs/VERSIONING.md"
@@ -754,7 +754,7 @@ metafile = true
 
 [[files]]
 file = "mods/storm-survival-crop-farmland-compat.pw.toml"
-hash = "e2731068267ea7d091d227ba79d6f231535a88da5ac23d5a35ac46ab6b3008c2"
+hash = "a942c70c9016f87f78f50f70ad1c9f7d0bc0bb2e178b73c7c8fa0e679b599c4e"
 metafile = true
 
 [[files]]
@@ -838,10 +838,6 @@ hash = "22c02ada89e65c16cfce0a4c69f05e9dd56a085cbd4e4160ec57cdc4d78385b8"
 metafile = true
 
 [[files]]
-file = ""
-hash = "f73df2b5efef8e49adcba4bf9c5d562018e240ef827adcb95b73362837529802"
-
-[[files]]
 file = "reports/PHASE-2-CONFIG-DIFF.md"
 hash = "06447851ed4e752dd51a4a79c505414adecad5c974d12ece98702d8662680417"
 
@@ -875,7 +871,7 @@ hash = "aaee69a9d437130ff455acd3bec3af78a408c817a5d1168ca7a3fbb727b6b68e"
 
 [[files]]
 file = "reports/PHASE-5-FARMLAND-ARCHITECTURE.md"
-hash = "2a3e81b8af03263e6212b6a3cbca2cb490c7e5369310bf44b004550702bf007d"
+hash = "30b899329315e819a3587c472fc1fb732b6907c0539a7181ea6faacbcf45f8fe"
 
 [[files]]
 file = "reports/PHASE-5-HOPS-DISCOVERY.md"
@@ -890,8 +886,20 @@ file = "reports/PHASE-5-TOMATO-DISCOVERY.md"
 hash = "486bca5e7fa0a95ec6c3d92142e35ac3400ffa029a5a47a359313ae6827532f6"
 
 [[files]]
+file = "reports/PHASE-6-MANUAL-TOMATO-TEST.md"
+hash = "32303af06c133369f2d77380e90faea696a33f43d5b516a993457d90a7ad592d"
+
+[[files]]
+file = "reports/PHASE-7-CROP-COMPAT-RELEASE.md"
+hash = "0088f34a07c40cc51d6c7a40053dfcd121be29d25861d2829c032b0f99ef0038"
+
+[[files]]
+file = "reports/PHASE-7-FINAL-CLEAN-IMPORT.md"
+hash = "266945d094ac675629b41a942f99ead1482c0317dc991a3911abbe1eb9523b87"
+
+[[files]]
 file = "reports/POST-INVENTORY-CLEANUP-TODO.md"
-hash = "70ad644d2ce123218a6d3173dd33d763aa5ce09ff14c5beb16ccb4db914ed3bf"
+hash = "ce863e705c8183805f38584285aac3f9e6de527806864e3d32475cfe13f1479e"
 
 [[files]]
 file = "reports/RESOURCE-SHADER-AUDIT.md"
