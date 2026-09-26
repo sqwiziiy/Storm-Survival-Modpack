@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "CHANGELOG.md"
-hash = "b01ca01663792105ca1333502693aa3567822ae5c94d1e556a5258a1ef698358"
+hash = "3791c7a73dbaea3866e63d925ec93b10fdd6179a546a04a439670ec81d0c26e8"
 
 [[files]]
 file = "LICENSE"
@@ -10,7 +10,7 @@ hash = "24c8eae9112d7d4f86fc01ad00dfdf6d1a3b32565a8b4921f9becf3099664767"
 
 [[files]]
 file = "README.md"
-hash = "7a4f989d1a684c981127f515640038649029e5e1451dcfce1c619153c68ae279"
+hash = "3595c501ccbb670521f78656e6010d83b8193a44105c5a9a838786660c927e73"
 
 [[files]]
 file = "config/Veinminer/blocks.json"
@@ -154,7 +154,7 @@ hash = "0fee6f3d026e61fbfd45dbf5f4265bc71f2108e63edd23d5fe170f94cfb9399f"
 
 [[files]]
 file = "config/paxi/datapacks/storm-survival-runtime-compat-0.1.0+mc1.20.1.zip"
-hash = "530d7814f4191015cdb0937e3e937a283055f6201e2fc0eee8749d93fb3b1ec1"
+hash = "975f8687e17e4ab5018fb79ea87d75becd4b407044a06b6978841a3ba2554d89"
 
 [[files]]
 file = "config/presencefootsteps/updater.json"
@@ -939,15 +939,15 @@ hash = "b9e6cc96a6814ef186386009b41a406f0b2effc72eb74d0df5b96b3b7dc5199b"
 
 [[files]]
 file = "reports/PHASE-9-COMPANION-PROJECT-REGISTRY.md"
-hash = "692efb619588dee59d32ac799ab90ad3e1175a8c95b776442ce839b105a93b9a"
+hash = "685d998939ef50574156c4f03ece22f847307fb49fe1d6a3bda3ed885d89209a"
 
 [[files]]
 file = "reports/PHASE-9-ECOSYSTEM-LINK-MAP.md"
-hash = "c6092003d31cee7272ae9c1ed9c87e4aa8373a46dfa0336b1c4fa7616b11c37f"
+hash = "cd45635211da1572900e29b6a20503c63efabe4a979e889c5d74cb500041c463"
 
 [[files]]
 file = "reports/PHASE-9-PUBLICATION-LEGAL-AUDIT.md"
-hash = "5f541a22b72890f4f7dd6d8dac10d560618d0162593adba9aa6a84ea79230828"
+hash = "e9f8185c66eccfc75c760abb502f460cb265ba7a1b81b94cf06678ee77399a59"
 
 [[files]]
 file = "reports/POST-INVENTORY-CLEANUP-TODO.md"
