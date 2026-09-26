@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "CHANGELOG.md"
-hash = "2f2eb35ed7aa9ad8403790125f63a9f1ae565565bb724fc3f82e7b81d98b5e38"
+hash = "939e2b6dbfd999a51f46c75c0769f91e2780e5469a62e4417a90768a30a0a8a3"
 
 [[files]]
 file = "LICENSE"
@@ -214,7 +214,7 @@ hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
 
 [[files]]
 file = "docs/MANUAL_OR_EXTERNAL_CONTENT.md"
-hash = "5fa834b9606d295f6919072543bbf7b539963ecf1c354b0e9595fa00139544c0"
+hash = "33233f7978f1b4056f7305d9eeb1e6fe5b5323e4d7b602978822f07c99e2eccc"
 
 [[files]]
 file = "docs/MODRINTH_DRAFT.md"
@@ -623,11 +623,6 @@ hash = "37f308fca7e65c484d8906bb9d20f2d4b21d7077ebfd9fa182db85460e55b678"
 metafile = true
 
 [[files]]
-file = "mods/morechathistory.pw.toml"
-hash = "3dc86c0b4d31199f6f8579b8460686201ce8b9c87e1be5afaf50be9995add1e0"
-metafile = true
-
-[[files]]
 file = "mods/moreculling.pw.toml"
 hash = "c48a49756bb02d601878be749bce3279ce71522ecb9d7a6c3e1eca9649045142"
 metafile = true
@@ -871,8 +866,32 @@ file = "reports/PHASE-4-MANUAL-TEST.md"
 hash = "4a2d581f09d09d4172221a75ed81b6739d2ea733c54d5cac1fc1a9e327a8ec27"
 
 [[files]]
+file = "reports/PHASE-5-CLEANUP.md"
+hash = "47b38a9e113c941db7e450153b6a1ff980bf3c123f07cc665ccaec4553efd7f7"
+
+[[files]]
+file = "reports/PHASE-5-EFFECTIVE-TAG-AUDIT.md"
+hash = "aaee69a9d437130ff455acd3bec3af78a408c817a5d1168ca7a3fbb727b6b68e"
+
+[[files]]
+file = "reports/PHASE-5-FARMLAND-ARCHITECTURE.md"
+hash = "2a3e81b8af03263e6212b6a3cbca2cb490c7e5369310bf44b004550702bf007d"
+
+[[files]]
+file = "reports/PHASE-5-HOPS-DISCOVERY.md"
+hash = "defe0d283fc989b898fbc75d9cd76219a56b9e148b6864e0cb82e200f20c161a"
+
+[[files]]
+file = "reports/PHASE-5-MANUAL-TEST.md"
+hash = "fd0294c0e31819c033669ff2d7e4873db96c929d8b27afef1203e6b76c26702c"
+
+[[files]]
+file = "reports/PHASE-5-TOMATO-DISCOVERY.md"
+hash = "486bca5e7fa0a95ec6c3d92142e35ac3400ffa029a5a47a359313ae6827532f6"
+
+[[files]]
 file = "reports/POST-INVENTORY-CLEANUP-TODO.md"
-hash = "679e5c6d1eb566451f00bf9aacd21cf9cec1be96e5abae8eeb2c8e0e25f00c14"
+hash = "70ad644d2ce123218a6d3173dd33d763aa5ce09ff14c5beb16ccb4db914ed3bf"
 
 [[files]]
 file = "reports/RESOURCE-SHADER-AUDIT.md"
