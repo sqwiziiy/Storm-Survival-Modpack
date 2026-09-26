@@ -1,0 +1,13 @@
+name = "3.3.6-fabric-1.20.1"
+filename = "entity_model_features-3.3.6-1.20.1-fabric.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/4I1XuqiY/versions/CG0GqFOp/entity_model_features-3.3.6-1.20.1-fabric.jar"
+hash-format = "sha512"
+hash = "b38688fabf4d3ae018d50ac9245433592a1db42b738fcecdc37bb6102a2bcf6d302870b7dc08670ecd5e1d78bc9a283235216b24089327fd309122b1fd445458"
+
+[update]
+[update.modrinth]
+mod-id = "4I1XuqiY"
+version = "CG0GqFOp"

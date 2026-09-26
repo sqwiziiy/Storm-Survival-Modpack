@@ -1,0 +1,13 @@
+name = "7.2.2-fabric-1.20.1"
+filename = "entity_texture_features-7.2.2-1.20.1-fabric.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/BVzZfTc1/versions/RDcELQ9B/entity_texture_features-7.2.2-1.20.1-fabric.jar"
+hash-format = "sha512"
+hash = "76e8f7ef494fff357357193a2a8699c73754068302d7a09cd6e2382e0e1051c9107aaf54b2ee2fbc9801c297c91cbbaca24946ad058b92a30c2e6e28b4a14838"
+
+[update]
+[update.modrinth]
+mod-id = "BVzZfTc1"
+version = "RDcELQ9B"

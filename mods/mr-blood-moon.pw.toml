@@ -1,0 +1,13 @@
+name = "Zombie Reinforcement Fixes - Less Lag - MOD"
+filename = "blood-moon-1.0.13.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jGO2ac1X/versions/fjRdpgXz/blood-moon-1.0.13.jar"
+hash-format = "sha512"
+hash = "759b8c4b4494c8324be6464f9d40899afc571d3724c0840a3b1037ed90139db6c02e76abe3b53304ed9b0b1cf517d170dbd1da50202e464f3cf05fdef6ec1e86"
+
+[update]
+[update.modrinth]
+mod-id = "jGO2ac1X"
+version = "fjRdpgXz"

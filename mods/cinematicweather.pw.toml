@@ -1,0 +1,13 @@
+name = "Cinematic Weather 1.0.0"
+filename = "cinematicweather-fabric-1.20.1-1.0.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/82YJYlaz/versions/Dw1ZQ6XO/cinematicweather-fabric-1.20.1-1.0.0.jar"
+hash-format = "sha512"
+hash = "cf40f623f493f516131a504780736942d13ec5a7d06145b2cba8eba2e6d4a2536d8355aedf2c6fd09acfb18024991c8718402409eb26289b817db0ad9b9df9b0"
+
+[update]
+[update.modrinth]
+mod-id = "82YJYlaz"
+version = "Dw1ZQ6XO"

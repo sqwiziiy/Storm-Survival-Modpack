@@ -1,0 +1,8 @@
+name = "Storm Survival Crop Farmland Compat"
+filename = "storm-survival-crop-farmland-compat-0.1.0+mc1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/sqwiziiy/Storm-Survival-Crop-Farmland-Compat/releases/download/v0.1.0%2Bmc1.20.1/storm-survival-crop-farmland-compat-0.1.0%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "a4ae31890c1ca239737d36fdc466e04f92c86796f164ccdc3deef5877637d40c5554bd6bf5a79a12297d5cabed4f724a7690fa07878887a33b1d475abe9c8352"

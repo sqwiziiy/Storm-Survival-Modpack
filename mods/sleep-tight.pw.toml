@@ -1,0 +1,13 @@
+name = "1.20-1.5.8"
+filename = "sleep_tight-1.20-1.5.8-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/tNai0h2Y/versions/uYAVb9Nu/sleep_tight-1.20-1.5.8-fabric.jar"
+hash-format = "sha512"
+hash = "c1af941fbb55cc7582b9b16e9867c40fabe759b4880fe4747adcbbb4971ce192fe4ca3e30eb410d99e922c1c413426b3d59bc757ea7319fbaee9432e1c32e00e"
+
+[update]
+[update.modrinth]
+mod-id = "tNai0h2Y"
+version = "uYAVb9Nu"

@@ -1,0 +1,13 @@
+name = "Player Corpse 1.0.0"
+filename = "graves-fabric-1.20-1.20.1-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/YQybd3R7/versions/r8smB0qB/graves-fabric-1.20-1.20.1-1.0.0.jar"
+hash-format = "sha512"
+hash = "4d7f0d6cacfe87ca447cf02b7de43929b63d40ea3c40649a4ac04ae06ab6aed986b8618dc2322fb895d5d4b1d52dacf4987e0e293a9a00d588fd456cb7e614f7"
+
+[update]
+[update.modrinth]
+mod-id = "YQybd3R7"
+version = "r8smB0qB"
