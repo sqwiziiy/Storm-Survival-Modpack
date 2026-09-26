@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "CHANGELOG.md"
-hash = "2926cbd578c9ca44e713828a4f65d76af9badda0203a83b8849ba0344b722714"
+hash = "2f2eb35ed7aa9ad8403790125f63a9f1ae565565bb724fc3f82e7b81d98b5e38"
 
 [[files]]
 file = "LICENSE"
@@ -149,6 +149,10 @@ file = "config/notenoughanimations.json"
 hash = "59b692e0194eec20f223a9ffbb4305b532b48e53b2393a29625f370f1845a61b"
 
 [[files]]
+file = "config/paxi/datapacks/storm-survival-farmland-compat-0.1.0+mc1.20.1.zip"
+hash = "0fee6f3d026e61fbfd45dbf5f4265bc71f2108e63edd23d5fe170f94cfb9399f"
+
+[[files]]
 file = "config/presencefootsteps/updater.json"
 hash = "1e7c61df09c105e1eeca8cf3dcbdfeb976700e9904bcb3983fc7791adb7fad2e"
 
@@ -210,7 +214,7 @@ hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
 
 [[files]]
 file = "docs/MANUAL_OR_EXTERNAL_CONTENT.md"
-hash = "c06ce939da4d2eebea55f653ff47ff125161e982701e10cd5865772055c10ec4"
+hash = "5fa834b9606d295f6919072543bbf7b539963ecf1c354b0e9595fa00139544c0"
 
 [[files]]
 file = "docs/MODRINTH_DRAFT.md"
@@ -218,11 +222,11 @@ hash = "abf1b966037f7c78e33d4df90a8426f788c9f2ff02fe41ea74e1e6f843291ba6"
 
 [[files]]
 file = "docs/PACK_CONTENT_POLICY.md"
-hash = "e119cc45e80a12e5e059375bce6f3c2ddc3c1ba672a907593aacea7e2e6a8b87"
+hash = "e58a2ad0f6d248eb98b714880d04def1af52abd746ebccb4e086a49030641e10"
 
 [[files]]
 file = "docs/RELEASE_CHECKLIST.md"
-hash = "2a9e9a4d2970085966c86b1d9017c069f77ebde7120e6dbbf36dfa9f7d54d782"
+hash = "d3bad680678d7a86473e7669f49f6f57f0608b8e009046c5d4b3e6d5a5b48f39"
 
 [[files]]
 file = "docs/VERSIONING.md"
@@ -669,6 +673,11 @@ hash = "9ed765da71f977af16c71b3ff56356dea5a149d9626277e4d4868941f8efa1b0"
 metafile = true
 
 [[files]]
+file = "mods/paxi.pw.toml"
+hash = "261332fcfe3c86537a11ba0a1c46051586a60feabbb9bac17e39cf09951fab76"
+metafile = true
+
+[[files]]
 file = "mods/presencefootsteps.pw.toml"
 hash = "d71317255a6d1071215824c5f558feff967a1603df4a7f51e6e501d77d181330"
 metafile = true
@@ -843,7 +852,7 @@ hash = "06447851ed4e752dd51a4a79c505414adecad5c974d12ece98702d8662680417"
 
 [[files]]
 file = "reports/PHASE-2-INVENTORY-DIFF.md"
-hash = "c686f7f97a7b3302c4369c79a9ba19dc7458b60ff7e56e10fc861c855210948d"
+hash = "68a6cf90b809839fc2be9155bc4d44ed7427a4f6ba3a44a6454c31b7b260ede0"
 
 [[files]]
 file = "reports/PHASE-3-SIDE-AUDIT.md"
@@ -851,7 +860,15 @@ hash = "1fd6a9d5abf6c4cede73fb96121b77bcd506ef0478c47da23490536dda1b4aa9"
 
 [[files]]
 file = "reports/PHASE-3-SOURCE-RESOLUTION.md"
-hash = "3cd13a3e38866ad07329710cb55c2764354256c97a393e582edca1e7fc228287"
+hash = "a94acd0d7757f93ab6bb1609a98a4cc4cc94b08307cdf8a5ab01507759d0bcef"
+
+[[files]]
+file = "reports/PHASE-4-DATAPACK-DELIVERY.md"
+hash = "5e322580482507ffb4b8eb5dd0475d87e123f2673bc953f641a1b154caffb206"
+
+[[files]]
+file = "reports/PHASE-4-MANUAL-TEST.md"
+hash = "4a2d581f09d09d4172221a75ed81b6739d2ea733c54d5cac1fc1a9e327a8ec27"
 
 [[files]]
 file = "reports/POST-INVENTORY-CLEANUP-TODO.md"
@@ -863,11 +880,11 @@ hash = "deba0f7c33b0cb0b7d1849609b46717b8624de9d9bc07e6943fe686966f61111"
 
 [[files]]
 file = "reports/phase-2-inventory-diff.json"
-hash = "748bf12e758cf65721e9ee2cbbc347aea5a1318c6f80045d6bddcda05a98fac3"
+hash = "d57b4dc47cddbe10d9afdc0d778f5cc4a1ebe1ffdc48a4962c50f57f96d18316"
 
 [[files]]
 file = "reports/phase-3-source-results.json"
-hash = "9d8e507e8c0d47be186f0537061056153e823db045b612ccfdea10f2839a8fe1"
+hash = "0b492fde94027183428d82e122446f5bf38901d99808d28bf163eb5e0594cfc4"
 
 [[files]]
 file = "resourcepacks/default-dark-mode.pw.toml"
@@ -905,3 +922,7 @@ hash = "f8f1ed0bbc97cd10c19df3dac3ae0449013d1899983b41afc602dcc1cfc2b587"
 [[files]]
 file = "tools/phase3_resolution.py"
 hash = "982dc2c266c894ede1fb769f1697c722e00a56aac333c4a4dfd26c0a6faf2619"
+
+[[files]]
+file = "tools/phase4_normalize_reports.py"
+hash = "734716e280631cbd8923db0506242e21456fc39a2a4446a85cac3597b784bfb9"
