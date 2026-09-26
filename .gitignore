@@ -28,6 +28,7 @@ hs_err_pid*
 # Packwiz-generated local caches
 .cache/
 
+
 # Secrets and deployment-only files
 *.env
 server.properties

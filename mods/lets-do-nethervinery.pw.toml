@@ -1,0 +1,13 @@
+name = "[Let's Do] NetherVinery"
+filename = "letsdo-nethervinery-fabric-1.2.19.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/4TTDxtOx/versions/4M0Gv3T4/letsdo-nethervinery-fabric-1.2.19.jar"
+hash-format = "sha512"
+hash = "4db4118f495d1e31c00f63522edf1935d161f71b43d58490738ee4d08180f6443bc33dfade161754a194a4f0bec1e21e658a145db37863cbba22963708b9b723"
+
+[update]
+[update.modrinth]
+mod-id = "4TTDxtOx"
+version = "4M0Gv3T4"

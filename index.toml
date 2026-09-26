@@ -210,11 +210,11 @@ hash = "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820"
 
 [[files]]
 file = "docs/MANUAL_OR_EXTERNAL_CONTENT.md"
-hash = "2ca7c1f5961b74a1fc8cbf85f592e49c17baeb0fa3cbfd800ef6648485ad59a4"
+hash = "681db8e5fab52d5453f6eb6a51c27f5f86ca4d99d2447a48bc7eb36a18b465e2"
 
 [[files]]
 file = "docs/MODRINTH_DRAFT.md"
-hash = "d3fb4b15d8b18dc8c50b9c9cdfe50577786d03eb8e444655f820359621b21d82"
+hash = "365ae29e8dc6c1eb171eb3365db4d79d9b8890d4b0ddec0207e40f0ee554d46b"
 
 [[files]]
 file = "docs/PACK_CONTENT_POLICY.md"
@@ -251,6 +251,11 @@ metafile = true
 [[files]]
 file = "mods/appleskin.pw.toml"
 hash = "f3f98ccb142504aa558f3250b5a9bcda5d9fb45634562a4b7f886489575f6f5a"
+metafile = true
+
+[[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "9a965f63c912c9ac67f30bf4e69ed4ec837203855f52f72c64f478deab0289c8"
 metafile = true
 
 [[files]]
@@ -324,6 +329,11 @@ hash = "7a7f5673b6e33eebaed00c0c453fc41d11c7474eb320c3ce8736d415fcfe2682"
 metafile = true
 
 [[files]]
+file = "mods/fabric-seasons.pw.toml"
+hash = "522d0a0ce987125bd9685b455c4f9732d8ed1124de9e0c78099832016fc76d4d"
+metafile = true
+
+[[files]]
 file = "mods/fabrishot.pw.toml"
 hash = "83ac3e7f70eb567845286596a8baad96b73ef3c2ee1fa378375df7a13aad7c11"
 metafile = true
@@ -336,6 +346,11 @@ metafile = true
 [[files]]
 file = "mods/fastquit.pw.toml"
 hash = "c9c33bb929d2133e53cd332660d964d2d417396039affddbaf057fb7a9d5b36d"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "558a50c6e21aa104dd4e61151bf789bf12cdd1b6cbfe927358c8e6220b0ba7db"
 metafile = true
 
 [[files]]
@@ -369,6 +384,11 @@ hash = "99efc9e805ce2888680d3cacb9be65733c6d4a8cfcb77e1976205f758db24346"
 metafile = true
 
 [[files]]
+file = "mods/item-highlighter.pw.toml"
+hash = "80264d11a93ffb63f1592be06f8dcdf276bc5a6d2b666dfa9a5d2d10dfb29282"
+metafile = true
+
+[[files]]
 file = "mods/jade.pw.toml"
 hash = "4da3ad4943ca6cb4534f85bd75211de869e0b77a71edc8bd774470849a91b7fa"
 metafile = true
@@ -376,6 +396,51 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "b3b45aef1ec5c4b052f91f6fd3d29862d8ef5c3122dad9f0cd3421eeccfb696d"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-bakery-farmcharm-compat.pw.toml"
+hash = "ac804ac6000b7e39ee82b4fbbe156cdaa5677fea9d6432052836033a8b56922e"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-beachparty.pw.toml"
+hash = "2d6a20c39ecc827000a123651fafb14c4a5d5338cec9035208eacebbff9be99f"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-brewery-farmcharm-compat.pw.toml"
+hash = "3649acc8c968c6d42f1daa7a6ce4bf2821f3d0064bb08f843243754a724a7c61"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-candlelight-farmcharm-compat.pw.toml"
+hash = "018136ec1cc8cc6701eabf7df53021ad39a96bf486fbba7d6d05761f4b28fdaf"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-furniture.pw.toml"
+hash = "a0970a81d88c9ae153c3935d3326c980e8ce0dfa218696e355d099a079b08c73"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-herbalbrews.pw.toml"
+hash = "3e5dd1f75f335b930ca7ed960c7319bf482fd3cc97d683676d921698c4b9bd9d"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-meadow.pw.toml"
+hash = "fc8ab00ce3f00790aefd3abee9ac79efe0726e374ae56543adf7da6af7c82652"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-nethervinery.pw.toml"
+hash = "2a995e442942b0ca27231b3d033b09b2cc2a212963d1edd1b954b03212876a3f"
+metafile = true
+
+[[files]]
+file = "mods/lets-do-vinery.pw.toml"
+hash = "3e617ad64bfc06c248e112e8cea34d7498944a3f34223f43909e073a18a2e956"
 metafile = true
 
 [[files]]
@@ -439,6 +504,11 @@ hash = "cb9cb89e51e6948fa2a9790483c4eb3d2d739ac62da6fc838c18d3d8e7781d18"
 metafile = true
 
 [[files]]
+file = "mods/nuit.pw.toml"
+hash = "329335dea58d3cd0b4adbf14a62b7b09dc94d3e1823a01a2701ecfe87a722ffa"
+metafile = true
+
+[[files]]
 file = "mods/optigui.pw.toml"
 hash = "9ed765da71f977af16c71b3ff56356dea5a149d9626277e4d4868941f8efa1b0"
 metafile = true
@@ -466,6 +536,11 @@ metafile = true
 [[files]]
 file = "mods/silk.pw.toml"
 hash = "3159f65be74fdf8c382f2079d9db965972c8612e661f126be522ae37a73c34f8"
+metafile = true
+
+[[files]]
+file = "mods/sleep-warp.pw.toml"
+hash = "84d772cb7e23223cecc7156935efd7abc69666936a222837a130d87bdfb74e1c"
 metafile = true
 
 [[files]]
@@ -544,6 +619,30 @@ hash = "22c02ada89e65c16cfce0a4c69f05e9dd56a085cbd4e4160ec57cdc4d78385b8"
 metafile = true
 
 [[files]]
+file = ""
+hash = "f73df2b5efef8e49adcba4bf9c5d562018e240ef827adcb95b73362837529802"
+
+[[files]]
+file = "reports/PHASE-2-CONFIG-DIFF.md"
+hash = "06447851ed4e752dd51a4a79c505414adecad5c974d12ece98702d8662680417"
+
+[[files]]
+file = "reports/PHASE-2-INVENTORY-DIFF.md"
+hash = "c98534c4202035ace99764e6f735c8fc060d1d76d3db25ef22d777d0d62e1ee0"
+
+[[files]]
+file = "reports/POST-INVENTORY-CLEANUP-TODO.md"
+hash = "679e5c6d1eb566451f00bf9aacd21cf9cec1be96e5abae8eeb2c8e0e25f00c14"
+
+[[files]]
+file = "reports/RESOURCE-SHADER-AUDIT.md"
+hash = "deba0f7c33b0cb0b7d1849609b46717b8624de9d9bc07e6943fe686966f61111"
+
+[[files]]
+file = "reports/phase-2-inventory-diff.json"
+hash = "7d3db9f188626b1cb1a15e3a9f8e79ffe28868cc38aca24f114d3956c510f2c1"
+
+[[files]]
 file = "resourcepacks/default-dark-mode.pw.toml"
 hash = "0e754920bd86bca8ca5ad33415a7c279cccbd2f800e3c323aff6e1be98aae908"
 metafile = true
@@ -567,3 +666,7 @@ metafile = true
 file = "shaderpacks/photon-shader.pw.toml"
 hash = "365ec6f6b442cece770903194fad02e29354d42c62f1291c72c1dfef86ed8e8e"
 metafile = true
+
+[[files]]
+file = "tools/phase2_inventory.py"
+hash = "e3138e3ce51a4de42fa4d08c6d076ed38ceb7608559f7c58af3d878b3fd51338"
