@@ -9,6 +9,7 @@ Storm Survival is currently being assembled for its first `1.0.0` release.
 - Exact Modrinth-backed metadata for the subset of installed mods matched during the initial audit.
 - Paxi `1.20-Fabric-4.0` and the MIT Farmland Compat datapack as a global `config/paxi/datapacks/` override.
 - A project-owned runtime compatibility datapack for absent optional Horde Nights integrations and Corn Expansion's Create-only recipe IDs.
+- Phase 9 companion registry, ecosystem link map, backpack death-drop architecture/manual matrix, and publication/legal audit reports.
 
 ### Changed
 - Farmland Compat delivery is now prepared for global world loading through Paxi; runtime verification remains pending.
