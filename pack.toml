@@ -1,12 +1,12 @@
 name = "Storm Survival"
 author = "sqwiziiy"
-version = "0.1.0-dev"
+version = "1.0.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "a34c1d6bbd87a70ce2990bb47fe8d23b18e95314272f6886b6a6c568408ea1b8"
+hash = "33944bde0bee3fa59e9ef5f152583f88ed3f67147a3136e19645c1b9cfaa914f"
 
 [versions]
 fabric = "0.19.5"

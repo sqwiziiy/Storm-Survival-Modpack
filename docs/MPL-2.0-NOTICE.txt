@@ -20,6 +20,8 @@ manifest/index metadata authored for Storm Survival:
 - shaderpacks/*.pw.toml
 - .packwizignore
 
+The generated `modrinth.index.json` in the matching `.mrpack` is the
+executable form of these Packwiz metadata files and is covered by this notice.
 The notice does not claim rights over third-party materials, independent
 compatibility projects, embedded datapacks, generated upstream configuration
 defaults, or files whose provenance is unresolved. The project attribution

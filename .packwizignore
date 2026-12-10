@@ -1,0 +1,8 @@
+# Repository documentation and maintenance files are not game-instance overrides.
+README.md
+CHANGELOG.md
+LICENSE
+docs/
+tools/
+dist/
+resourcepacks/luminous.pw.toml

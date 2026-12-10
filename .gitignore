@@ -28,9 +28,13 @@ hs_err_pid*
 # Packwiz-generated local caches
 .cache/
 
-
 # Secrets and deployment-only files
 *.env
+.env
+.env.*
+!.env.example
+.secrets/
+*.token
 server.properties
 whitelist.json
 ops.json

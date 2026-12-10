@@ -1,0 +1,13 @@
+name = "Wavify"
+filename = "wavify-1.2.0-1.20.1-fab.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/yTjEgNSm/versions/3gQszhhC/wavify-1.2.0-1.20.1-fab.jar"
+hash-format = "sha512"
+hash = "be6bdddc7a7564f6bab0edd5da610112819b0f518c7267d5252784c690ad45cb76981bdce31dda674012239631b88982b1d672baed935f1e1d5589f2a268bedd"
+
+[update]
+[update.modrinth]
+mod-id = "yTjEgNSm"
+version = "3gQszhhC"

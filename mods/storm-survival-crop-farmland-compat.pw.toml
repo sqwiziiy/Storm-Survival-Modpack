@@ -3,6 +3,11 @@ filename = "storm-survival-crop-farmland-compat-0.2.0+mc1.20.1.jar"
 side = "both"
 
 [download]
-url = "https://github.com/sqwiziiy/Storm-Survival-Crop-Farmland-Compat/releases/download/v0.2.0%2Bmc1.20.1/storm-survival-crop-farmland-compat-0.2.0%2Bmc1.20.1.jar"
+url = "https://cdn.modrinth.com/data/JqhAOdLy/versions/WKCusTEU/storm-survival-crop-farmland-compat-0.2.0%2Bmc1.20.1.jar"
 hash-format = "sha512"
 hash = "f432ed25ad0eb2923d33b6f9c50a4a69a3fad5636f27479ba61289fcccc9b1b539d111ea3c4958c2f2bf0e9f9588e5cbde8461edbb72dbe7d1363eb100db227f"
+
+[update]
+[update.modrinth]
+mod-id = "JqhAOdLy"
+version = "WKCusTEU"

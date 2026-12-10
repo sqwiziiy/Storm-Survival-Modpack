@@ -1,0 +1,13 @@
+name = "Storm Survival Backpack Slot Death Drop"
+filename = "storm-survival-backpack-death-compat-0.1.6+mc1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1FmkgXRu/versions/ZvQJmKDk/storm-survival-backpack-death-compat-0.1.6%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "ccad502cb32d444c7ba7a2350706e9d92615ad3eafc9ad279d2b12a843a60291cebb95453d8751d13d887be3ac61c0c715925ba6cbe64c7758bd2e5ba0b28221"
+
+[update]
+[update.modrinth]
+mod-id = "1FmkgXRu"
+version = "ZvQJmKDk"

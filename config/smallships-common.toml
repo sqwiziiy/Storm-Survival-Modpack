@@ -1,0 +1,71 @@
+schematicVersion = 5
+
+[Ship]
+	[Ship.General]
+		shipGeneralCollisionDamage = 7.5
+		shipGeneralCollisionKnockBack = true
+		shipGeneralSailCooldown = 30
+		shipGeneralDoItemDrop = true
+
+		[Ship.General."Fleeing Water Animals"]
+			waterAnimalFleeSpeed = 1.5
+			waterAnimalFleeDistance = 10.0
+			waterAnimalFleeRadius = 15.0
+		[Ship.General.Modifier]
+			mountBlackList = ["minecraft:ender_dragon", "minecraft:wither", "minecraft:wither", "minecraft:ghast", "minecraft:warden", "minecraft:ravager", "alexmobs:cachalot_whale"]
+			shipGeneralCannonDestruction = 1.0
+			shipGeneralContainerModifier = 10.0
+			shipGeneralCannonModifier = 2.5
+			shipGeneralBiomeModifier = 20.0
+			shipGeneralShieldDamageReduction = 3.0
+			shipGeneralCannonDamage = 25.0
+			shipGeneralDespawnTimeSunken = 15.0
+			shipGeneralPaddlingModifier = 35.0
+	[Ship.Cog]
+		[Ship.Cog.Container]
+			shipContainerCogContainerSize = 108
+		[Ship.Cog.Attributes]
+			shipAttributeCogMaxRotationSpeed = 4.5
+			shipAttributeCogMaxSpeed = 30.0
+			shipAttributeCogMaxHealth = 300.0
+			shipAttributeCogRotationAcceleration = 0.7
+			shipAttributeCogMaxReverseSpeed = 0.1
+			shipAttributeCogAcceleration = 0.015
+		[Ship.Cog.Modifier]
+			shipModifierCogBiome = "COLD"
+	[Ship.Drakkar]
+		[Ship.Drakkar.Container]
+			shipContainerDrakkarContainerSize = 54
+		[Ship.Drakkar.Attributes]
+			shipAttributeDrakkarMaxSpeed = 30.0
+			shipAttributeDrakkarMaxHealth = 200.0
+			shipAttributeDrakkarMaxReverseSpeed = 0.1
+			shipAttributeDrakkarMaxRotationSpeed = 5.0
+			shipAttributeDrakkarAcceleration = 0.015
+			shipAttributeDrakkarRotationAcceleration = 1.0
+		[Ship.Drakkar.Modifier]
+			shipModifierDrakkarBiome = "COLD"
+	[Ship.Brigg]
+		[Ship.Brigg.Container]
+			shipContainerBriggContainerSize = 162
+		[Ship.Brigg.Attributes]
+			shipAttributeBriggMaxSpeed = 35.0
+			shipAttributeBriggMaxReverseSpeed = 0.1
+			shipAttributeBriggRotationAcceleration = 0.55
+			shipAttributeBriggMaxHealth = 450.0
+			shipAttributeBriggAcceleration = 0.015
+			shipAttributeBriggMaxRotationSpeed = 4.0
+		[Ship.Brigg.Modifier]
+			shipModifierBriggBiome = "COLD"
+	[Ship.Galley]
+		[Ship.Galley.Container]
+			shipContainerGalleyContainerSize = 54
+		[Ship.Galley.Attributes]
+			shipAttributeGalleyAcceleration = 0.015
+			shipAttributeGalleyMaxSpeed = 30.0
+			shipAttributeGalleyMaxHealth = 200.0
+			shipAttributeGalleyMaxReverseSpeed = 0.1
+			shipAttributeGalleyMaxRotationSpeed = 5.0
+			shipAttributeGalleyRotationAcceleration = 1.0
+		[Ship.Galley.Modifier]
+			shipModifierGalleyBiome = "WARM"

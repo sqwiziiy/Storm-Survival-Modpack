@@ -60,7 +60,7 @@
 
   "testMode": false,
 
-  "enableItemWindPush": true,
+  "enableItemWindPush": false,
   "enablePlayerWindPush": true,
   "playerWindPushStrength": 0.45,
   "playerWindPushMinStrength": 0.7,
