@@ -18,5 +18,3 @@ The pinned visual assets have separate terms: [Default Dark Mode](https://modrin
 These separate projects keep their own licenses and copyright notices. The root MPL-2.0 license does not replace them.
 
 Runtime Compat includes two recipe definitions based on the equivalent Farm & Charm mincer recipes from [Corn Expansion](https://github.com/Ninjdai/CornExpansion). Its included `NOTICE.txt` identifies Corn Expansion and the source of those recipes. No other Corn Expansion files are included.
-
-The project alias `sqwiziiy` is used for project attribution where appropriate. It does not assert ownership of third-party material.
