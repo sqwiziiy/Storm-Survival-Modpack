@@ -10,7 +10,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from validate_mrpack import validate
+from validate_mrpack import release_metadata, validate
 
 
 class MrpackValidatorTests(unittest.TestCase):
@@ -18,7 +18,9 @@ class MrpackValidatorTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.baseline = Path(os.environ["MRPACK_BASELINE"])
         cls.root = Path(__file__).resolve().parents[1]
-        cls.lock = cls.root / ".github/release-baselines/1.0.0.json"
+        metadata = release_metadata(str(cls.root / "pack.toml"))
+        cls.lock = cls.root / ".github/release-baselines" / f"{metadata['version']}.json"
+        cls.lock_data = json.loads(cls.lock.read_text(encoding="utf-8"))
         cls.pack = cls.root / "pack.toml"
 
     def _mutated(self, name: str, mutation) -> Path:
@@ -33,8 +35,8 @@ class MrpackValidatorTests(unittest.TestCase):
 
     def test_approved_baseline_passes(self) -> None:
         result = validate(str(self.baseline), str(self.lock), str(self.pack))
-        self.assertEqual(result["downloads"], 125)
-        self.assertEqual(result["overrides"], 48)
+        self.assertEqual(result["downloads"], self.lock_data["archive"]["download_count"])
+        self.assertEqual(result["overrides"], self.lock_data["archive"]["override_count"])
 
     def test_changed_config_fails(self) -> None:
         changed = False

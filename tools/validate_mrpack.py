@@ -21,6 +21,22 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def release_metadata(pack_path: str = "pack.toml") -> dict[str, str]:
+    with open(pack_path, "rb") as handle:
+        pack = tomllib.load(handle)
+    version = pack.get("version")
+    versions = pack.get("versions", {})
+    minecraft = versions.get("minecraft")
+    fabric = versions.get("fabric")
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        fail("pack.toml version is not a safe numeric release version")
+    if not isinstance(minecraft, str) or not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", minecraft):
+        fail("pack.toml Minecraft version is missing or unsafe")
+    if not isinstance(fabric, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", fabric):
+        fail("pack.toml Fabric loader version is missing or unsafe")
+    return {"version": version, "minecraft": minecraft, "fabric-loader": fabric}
+
+
 def validate(archive_path: str, lock_path: str, pack_path: str = "pack.toml") -> dict:
     with open(lock_path, "r", encoding="utf-8") as handle:
         lock = json.load(handle)
@@ -129,11 +145,13 @@ def validate(archive_path: str, lock_path: str, pack_path: str = "pack.toml") ->
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("archive")
-    parser.add_argument("--lock", default=".github/release-baselines/1.0.0.json")
+    parser.add_argument("--lock")
     parser.add_argument("--pack", default="pack.toml")
     args = parser.parse_args()
     try:
-        print(json.dumps(validate(args.archive, args.lock, args.pack), indent=2, sort_keys=True))
+        metadata = release_metadata(args.pack)
+        lock_path = args.lock or f".github/release-baselines/{metadata['version']}.json"
+        print(json.dumps(validate(args.archive, lock_path, args.pack), indent=2, sort_keys=True))
         return 0
     except (OSError, KeyError, ValueError, zipfile.BadZipFile, json.JSONDecodeError, tomllib.TOMLDecodeError) as error:
         print(f"validation failed: {error}", file=sys.stderr)

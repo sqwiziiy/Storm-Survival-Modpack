@@ -18,7 +18,9 @@ jobs:
       contents: read
     outputs:
       version: ${{ steps.version.outputs.value }}
+      minecraft: ${{ steps.version.outputs.minecraft }}
       filename: ${{ steps.version.outputs.filename }}
+      lock: ${{ steps.version.outputs.lock }}
     steps:
       - name: Check out tagged source and refs
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,14 +32,21 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
           VERSION="${TAG#v}"
-          PACK_VERSION="$(python3 -c 'import tomllib; print(tomllib.load(open("pack.toml", "rb"))["version"])')"
-          test "$VERSION" = "$PACK_VERSION"
+          python3 tools/pack_metadata.py > "$RUNNER_TEMP/pack-metadata.txt"
+          # shellcheck disable=SC1090
+          source "$RUNNER_TEMP/pack-metadata.txt"
+          test "$VERSION" = "$version"
+          test -f "$lock"
           echo "value=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "filename=storm-survival-${VERSION}+mc1.20.1.mrpack" >> "$GITHUB_OUTPUT"
+          echo "minecraft=$minecraft" >> "$GITHUB_OUTPUT"
+          echo "fabric_loader=$fabric_loader" >> "$GITHUB_OUTPUT"
+          echo "filename=$filename" >> "$GITHUB_OUTPUT"
+          echo "lock=$lock" >> "$GITHUB_OUTPUT"
 
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -64,20 +73,33 @@ jobs:
           PACKWIZ: ${{ runner.temp }}/storm-survival-bin/packwiz
           OUTPUT: ${{ runner.temp }}/${{ steps.version.outputs.filename }}
           PACKWIZ_CACHE: ${{ runner.temp }}/packwiz-cache
+          RELEASE_LOCK: ${{ steps.version.outputs.lock }}
         run: |
           mkdir -p "$PACKWIZ_CACHE"
           "$PACKWIZ" modrinth export --cache "$PACKWIZ_CACHE" --output "$OUTPUT"
-          python3 tools/validate_mrpack.py "$OUTPUT" --lock ".github/release-baselines/${{ steps.version.outputs.value }}.json"
-          MRPACK_BASELINE="$OUTPUT" PYTHONPATH=tools python3 -m unittest tools/test_validate_mrpack.py -v
-          printf '%s  %s\n' "$(sha256sum "$OUTPUT" | cut -d' ' -f1)" "$(basename "$OUTPUT")" > "$OUTPUT.sha256"
+          python3 tools/validate_mrpack.py "$OUTPUT" --lock "$RELEASE_LOCK"
+          MRPACK_BASELINE="$OUTPUT" PYTHONPATH=tools python3 -m unittest tools/test_validate_mrpack.py tools/test_release_artifact.py -v
+
+      - name: Reuse or select one authoritative release artifact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FRESH: ${{ runner.temp }}/${{ steps.version.outputs.filename }}
+          OUTPUT_DIR: ${{ runner.temp }}/authoritative-release
+          FILENAME: ${{ steps.version.outputs.filename }}
+          TAG: ${{ github.ref_name }}
+          RELEASE_LOCK: ${{ steps.version.outputs.lock }}
+        run: |
+          python3 tools/release_artifact.py select \
+            --fresh "$FRESH" --output-dir "$OUTPUT_DIR" --filename "$FILENAME" \
+            --tag "$TAG" --repo "$GITHUB_REPOSITORY" --lock "$RELEASE_LOCK"
 
       - name: Upload the single validated release artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: storm-survival-release-${{ steps.version.outputs.value }}-${{ github.sha }}
+          name: storm-survival-${{ steps.version.outputs.value }}+mc${{ steps.version.outputs.minecraft }}-release-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/${{ steps.version.outputs.filename }}
-            ${{ runner.temp }}/${{ steps.version.outputs.filename }}.sha256
+            ${{ runner.temp }}/authoritative-release/${{ steps.version.outputs.filename }}
+            ${{ runner.temp }}/authoritative-release/${{ steps.version.outputs.filename }}.sha256
           if-no-files-found: error
           retention-days: 30
 
@@ -95,7 +117,7 @@ jobs:
       - name: Download the validated artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: storm-survival-release-${{ needs.build.outputs.version }}-${{ github.sha }}
+          name: storm-survival-${{ needs.build.outputs.version }}+mc${{ needs.build.outputs.minecraft }}-release-${{ github.sha }}
           path: release-assets
 
       - name: Require public source and create or verify release
@@ -104,6 +126,7 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
           FILENAME: ${{ needs.build.outputs.filename }}
           TAG: ${{ github.ref_name }}
+          RELEASE_LOCK: ${{ needs.build.outputs.lock }}
         run: |
           set -euo pipefail
           PRIVATE="$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')"
@@ -113,6 +136,14 @@ jobs:
           PACK="release-assets/$FILENAME"
           CHECKSUM="$PACK.sha256"
           test -f "$PACK" && test -f "$CHECKSUM"
+          python3 tools/validate_mrpack.py "$PACK" --lock "$RELEASE_LOCK"
+          RESULT="$(python3 tools/release_artifact.py verify-existing \
+              --pack "$PACK" --sidecar "$CHECKSUM" --filename "$FILENAME" \
+              --tag "$TAG" --repo "$GITHUB_REPOSITORY" --lock "$RELEASE_LOCK")"
+          if [[ "$RESULT" != "ABSENT:"* ]]; then
+            echo "Release already exists with the authoritative bytes; no assets were changed."
+            exit 0
+          fi
           python3 - "$VERSION" "$SOURCE_URL" "$RUNNER_TEMP/release-notes.md" <<'PY'
           import pathlib, re, sys
           version, source, output = sys.argv[1:]
@@ -122,14 +153,7 @@ jobs:
               raise SystemExit("version heading missing from CHANGELOG.md")
           pathlib.Path(output).write_text(match.group(1).strip() + f"\n\nSource for this version: {source}\n", encoding="utf-8")
           PY
-          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > "$RUNNER_TEMP/existing-release.json" 2>/dev/null; then
-            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$FILENAME" --pattern "$FILENAME.sha256" --dir "$RUNNER_TEMP/existing-assets"
-            cmp "$PACK" "$RUNNER_TEMP/existing-assets/$FILENAME"
-            cmp "$CHECKSUM" "$RUNNER_TEMP/existing-assets/$FILENAME.sha256"
-            echo "An identical GitHub release already exists; no assets were changed."
-          else
-            gh release create "$TAG" "$PACK" "$CHECKSUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Storm Survival V$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
-          fi
+          gh release create "$TAG" "$PACK" "$CHECKSUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Storm Survival V$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
 
   modrinth-draft:
     needs: build
@@ -145,7 +169,7 @@ jobs:
       - name: Download the same validated artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: storm-survival-release-${{ needs.build.outputs.version }}-${{ github.sha }}
+          name: storm-survival-${{ needs.build.outputs.version }}+mc${{ needs.build.outputs.minecraft }}-release-${{ github.sha }}
           path: release-assets
 
       - name: Create or verify an existing Modrinth draft
@@ -156,4 +180,5 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
           FILENAME: ${{ needs.build.outputs.filename }}
           TAG: ${{ github.ref_name }}
+          RELEASE_LOCK: ${{ needs.build.outputs.lock }}
         run: python3 tools/publish_modrinth_draft.py

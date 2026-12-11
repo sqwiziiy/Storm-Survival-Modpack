@@ -22,6 +22,10 @@ jobs:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Read pack version and reviewed lock
+        id: metadata
+        run: python3 tools/pack_metadata.py >> "$GITHUB_OUTPUT"
+
       - name: Set up Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -45,32 +49,36 @@ jobs:
       - name: Export to temporary output
         env:
           PACKWIZ: ${{ runner.temp }}/storm-survival-bin/packwiz
-          OUTPUT: ${{ runner.temp }}/storm-survival-1.0.0+mc1.20.1.mrpack
+          FILENAME: ${{ steps.metadata.outputs.filename }}
           PACKWIZ_CACHE: ${{ runner.temp }}/packwiz-cache
         run: |
           mkdir -p "$PACKWIZ_CACHE"
+          OUTPUT="$RUNNER_TEMP/$FILENAME"
           "$PACKWIZ" modrinth export --cache "$PACKWIZ_CACHE" --output "$OUTPUT"
 
       - name: Validate reviewed content and negative cases
         env:
-          MRPACK_BASELINE: ${{ runner.temp }}/storm-survival-1.0.0+mc1.20.1.mrpack
+          MRPACK_BASELINE: ${{ runner.temp }}/${{ steps.metadata.outputs.filename }}
+          RELEASE_LOCK: ${{ steps.metadata.outputs.lock }}
           PYTHONPATH: tools
         run: |
           python3 --version
-          python3 tools/validate_mrpack.py "$MRPACK_BASELINE"
-          python3 -m unittest tools/test_validate_mrpack.py -v
+          python3 tools/validate_mrpack.py "$MRPACK_BASELINE" --lock "$RELEASE_LOCK"
+          python3 -m unittest tools/test_validate_mrpack.py tools/test_release_artifact.py -v
 
       - name: Write artifact checksum
         env:
-          OUTPUT: ${{ runner.temp }}/storm-survival-1.0.0+mc1.20.1.mrpack
-        run: printf '%s  %s\n' "$(sha256sum "$OUTPUT" | cut -d' ' -f1)" "$(basename "$OUTPUT")" > "$OUTPUT.sha256"
+          FILENAME: ${{ steps.metadata.outputs.filename }}
+        run: |
+          OUTPUT="$RUNNER_TEMP/$FILENAME"
+          printf '%s  %s\n' "$(sha256sum "$OUTPUT" | cut -d' ' -f1)" "$(basename "$OUTPUT")" > "$OUTPUT.sha256"
 
       - name: Upload validated pack
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: storm-survival-1.0.0-mrpack-${{ github.sha }}
+          name: storm-survival-${{ steps.metadata.outputs.version }}+mc${{ steps.metadata.outputs.minecraft }}-mrpack-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/storm-survival-1.0.0+mc1.20.1.mrpack
-            ${{ runner.temp }}/storm-survival-1.0.0+mc1.20.1.mrpack.sha256
+            ${{ runner.temp }}/${{ steps.metadata.outputs.filename }}
+            ${{ runner.temp }}/${{ steps.metadata.outputs.filename }}.sha256
           if-no-files-found: error
           retention-days: 30

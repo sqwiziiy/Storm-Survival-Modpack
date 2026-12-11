@@ -12,14 +12,17 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from validate_mrpack import release_metadata, validate
+from release_artifact import verify_sidecar
 
 
 API = "https://api.modrinth.com/v2"
-USER_AGENT = "sqwiziiy/Storm-Survival-Modpack/1.0.0 (GitHub Actions)"
+USER_AGENT = "sqwiziiy/Storm-Survival-Modpack (GitHub Actions)"
 
 
 def request(url: str, *, token: str | None = None, method: str = "GET", data: bytes | None = None, content_type: str | None = None):
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    release_version = os.environ.get("VERSION", "unconfigured")
+    headers = {"User-Agent": f"{USER_AGENT}; release/{release_version}", "Accept": "application/json"}
     if token:
         headers["Authorization"] = token
     if content_type:
@@ -30,8 +33,7 @@ def request(url: str, *, token: str | None = None, method: str = "GET", data: by
             body = response.read()
             return response.status, json.loads(body) if body else None
     except urllib.error.HTTPError as error:
-        detail = error.read().decode("utf-8", "replace")[:1500]
-        raise RuntimeError(f"HTTP {error.code} from {urllib.parse.urlparse(url).hostname}: {detail}") from None
+        raise RuntimeError(f"HTTP {error.code} from {urllib.parse.urlparse(url).hostname}") from None
 
 
 def require_public_source(url: str) -> None:
@@ -44,14 +46,52 @@ def require_public_source(url: str) -> None:
         raise RuntimeError(f"version-matched source URL returned HTTP {error.code}") from None
 
 
+def require_modrinth_file_identical(file_info: dict, pack_path: pathlib.Path) -> None:
+    url = file_info.get("url")
+    parsed_url = urllib.parse.urlparse(url) if isinstance(url, str) else None
+    if not parsed_url or parsed_url.scheme != "https" or parsed_url.hostname != "cdn.modrinth.com":
+        raise RuntimeError("existing Modrinth file has no safe HTTPS download URL")
+    req = urllib.request.Request(url, headers={"User-Agent": f"{USER_AGENT}; release/{os.environ.get('VERSION', 'unknown')}"})
+    digest = hashlib.sha512()
+    size = 0
+    try:
+        with urllib.request.urlopen(req, timeout=60) as response, pack_path.open("rb") as expected:
+            if not 200 <= response.status < 300:
+                raise RuntimeError("existing Modrinth file could not be fetched for byte comparison")
+            while True:
+                actual_chunk = response.read(1024 * 1024)
+                if not actual_chunk:
+                    break
+                expected_chunk = expected.read(len(actual_chunk))
+                if actual_chunk != expected_chunk:
+                    raise RuntimeError("existing Modrinth file is not byte-identical to the authoritative artifact")
+                digest.update(actual_chunk)
+                size += len(actual_chunk)
+            if expected.read(1):
+                raise RuntimeError("existing Modrinth file is shorter than the authoritative artifact")
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"existing Modrinth file download returned HTTP {error.code}") from None
+    if size != pack_path.stat().st_size or digest.hexdigest() != file_info.get("hashes", {}).get("sha512"):
+        raise RuntimeError("existing Modrinth file size or SHA-512 does not match its API metadata")
+
+
 def main() -> int:
     token = os.environ.get("MODRINTH_TOKEN", "")
     project_id = os.environ.get("MODRINTH_PROJECT_ID", "")
     if not token or not project_id:
         raise RuntimeError("MODRINTH_TOKEN secret and MODRINTH_PROJECT_ID variable must both be configured")
+    metadata = release_metadata("pack.toml")
     version = os.environ["VERSION"]
+    if version != metadata["version"]:
+        raise RuntimeError("workflow version does not match pack.toml")
     tag = os.environ["TAG"]
     filename = os.environ["FILENAME"]
+    expected_filename = f"storm-survival-{version}+mc{metadata['minecraft']}.mrpack"
+    if filename != expected_filename or tag != f"v{version}":
+        raise RuntimeError("release tag or filename does not match pack.toml")
+    lock_path = pathlib.Path(os.environ.get("RELEASE_LOCK", f".github/release-baselines/{version}.json"))
+    if not lock_path.is_file():
+        raise RuntimeError("reviewed content lock is missing for this pack version")
     repo = os.environ["GITHUB_REPOSITORY"]
     pack_path = pathlib.Path("release-assets") / filename
     checksum_path = pathlib.Path(str(pack_path) + ".sha256")
@@ -59,8 +99,11 @@ def main() -> int:
         raise RuntimeError("validated release artifact or checksum is missing")
     digest256 = hashlib.sha256(pack_path.read_bytes()).hexdigest()
     digest512 = hashlib.sha512(pack_path.read_bytes()).hexdigest()
-    if checksum_path.read_text(encoding="utf-8").split()[0] != digest256:
-        raise RuntimeError("downloaded artifact checksum does not match its sidecar")
+    try:
+        verify_sidecar(pack_path, checksum_path)
+    except ValueError as error:
+        raise RuntimeError("downloaded artifact checksum does not match its sidecar") from error
+    validate(str(pack_path), str(lock_path), "pack.toml")
 
     # Do not publish a version whose editable matching source is inaccessible.
     github_token = os.environ.get("GITHUB_TOKEN", "")
@@ -80,6 +123,8 @@ def main() -> int:
         raise RuntimeError("configured project ID does not resolve to Storm Survival / storm-survival")
     if project.get("status") not in {"draft", "approved"}:
         raise RuntimeError(f"project status {project.get('status')!r} is not eligible for an owner-reviewed release")
+    if project.get("client_side") == "unsupported" or project.get("server_side") != "unsupported":
+        raise RuntimeError("verified project environment is incompatible with a client-only pack")
     _, user = request(f"{API}/user", token=token)
     team_id = project.get("team")
     if not team_id or not user.get("id"):
@@ -103,6 +148,7 @@ def main() -> int:
             and primary.get("size") == pack_path.stat().st_size
             and primary.get("hashes", {}).get("sha512") == digest512
         ):
+            require_modrinth_file_identical(primary, pack_path)
             print(f"Existing version {version} is byte-identical; left status unchanged ({item.get('status')}).")
             return 0
         raise RuntimeError("a conflicting Modrinth version already uses this version number; no overwrite attempted")
@@ -117,7 +163,7 @@ def main() -> int:
         "version_number": version,
         "changelog": notes,
         "dependencies": [],
-        "game_versions": ["1.20.1"],
+        "game_versions": [metadata["minecraft"]],
         "version_type": "release",
         "loaders": ["fabric"],
         "featured": False,
