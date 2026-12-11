@@ -1,0 +1,23 @@
+SPDX-License-Identifier: MPL-2.0
+Copyright (c) 2026 Mentality (sqwiziiy)
+
+This Source Code Form is subject to the terms of the Mozilla Public License,
+v. 2.0. If a copy of the MPL was not distributed with this file, You can
+obtain one at https://mozilla.org/MPL/2.0/.
+
+This source-only notice applies to original release automation source authored
+for Storm Survival:
+
+- .github/workflows/ci.yml
+- .github/workflows/release.yml
+- tools/pack_metadata.py
+- tools/publish_modrinth_draft.py
+- tools/release_artifact.py
+- tools/test_release_artifact.py
+- tools/test_validate_mrpack.py
+- tools/validate_mrpack.py
+
+It does not cover the generated release baseline data in
+.github/release-baselines/, Packwiz metadata covered by the separate pack
+notice, third-party actions, or any bundled mod, datapack, resource pack,
+shader, or other third-party material.

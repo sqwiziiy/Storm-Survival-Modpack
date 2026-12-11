@@ -36,4 +36,6 @@ Version 1.0.0 is not yet available publicly. Import the release `.mrpack` with [
 
 Original project documentation and Packwiz metadata are licensed under [MPL-2.0](LICENSE), as described in the [scope notice](docs/MPL-2.0-NOTICE.txt). Third-party components retain their own licenses.
 
+Release automation source files are covered by the [source-only MPL-2.0 notice](tools/LICENSE-NOTICE.txt).
+
 Copyright (c) 2026 Mentality (sqwiziiy)
