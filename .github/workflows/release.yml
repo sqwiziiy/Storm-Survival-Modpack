@@ -123,6 +123,7 @@ jobs:
       - name: Require public source and create or verify release
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.build.outputs.version }}
           FILENAME: ${{ needs.build.outputs.filename }}
           TAG: ${{ github.ref_name }}
@@ -154,6 +155,9 @@ jobs:
           pathlib.Path(output).write_text(match.group(1).strip() + f"\n\nSource for this version: {source}\n", encoding="utf-8")
           PY
           gh release create "$TAG" "$PACK" "$CHECKSUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Storm Survival V$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
+          python3 tools/release_artifact.py verify-existing \
+            --pack "$PACK" --sidecar "$CHECKSUM" --filename "$FILENAME" \
+            --tag "$TAG" --repo "$GITHUB_REPOSITORY" --lock "$RELEASE_LOCK"
 
   modrinth-draft:
     needs: build
