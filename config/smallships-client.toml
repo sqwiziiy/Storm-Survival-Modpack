@@ -1,12 +1,9 @@
 schematicVersion = 2
-
 [Ship]
 	shipModSpeedUnit = 0
-
 	[Ship.General]
 		[Ship.General.Camera]
 			shipGeneralCameraAutoThirdPerson = true
-
 			[Ship.General.Camera.Zoom]
 				shipGeneralCameraZoomEnable = true
 				shipGeneralCameraZoomMax = 20.0

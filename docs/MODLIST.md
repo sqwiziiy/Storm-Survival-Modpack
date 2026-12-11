@@ -1,6 +1,6 @@
 # Mod list
 
-Storm Survival 1.0.0 includes 122 mods, including libraries and APIs.
+Storm Survival 1.0.0 includes 121 mods, including libraries and APIs.
 
 ## Survival, weather and building
 
@@ -15,7 +15,6 @@ Storm Survival 1.0.0 includes 122 mods, including libraries and APIs.
 - [Player Corpse](https://modrinth.com/mod/player-corpse) `1.0.0` — Leaves a recoverable player corpse after death.
 - [Realistic Campfires](https://modrinth.com/mod/realistic-campfires) `1.4.3+1.20.1` — Changes campfire use and maintenance requirements.
 - [Sleep Tight](https://modrinth.com/mod/sleep-tight) `1.20-1.5.8` — Overhauls beds and sleep with additional sleep-related mechanics.
-- [SleepWarp](https://modrinth.com/mod/sleep-warp) `2.2.0-rc1+1.20.1` — Advances time while players sleep.
 - [Small Ships](https://modrinth.com/mod/small-ships) `2.0.0-b1.4` — Adds small, vanilla-styled boats and ships.
 - [Traveler's Backpack](https://modrinth.com/mod/travelersbackpack) `1.20.1-9.1.55` — Adds upgradeable wearable backpacks and storage.
 - [Tree Harvester](https://modrinth.com/mod/tree-harvester) `1.20.1-9.1-fabric+forge+neo` — Harvests connected trees with an axe.

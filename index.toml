@@ -21,12 +21,8 @@ file = "config/betteroceanmonuments-fabric-1_20.toml"
 hash = "dbba9af53d8bfb9f46cb4c9ab525a72026ad0a13c36e8dd8efe7398a767c3187"
 
 [[files]]
-file = "config/bodiesbodies.json"
-hash = "bcd576df367c4c478e89846e2f43a00b816035826dc6b509d926af0764e7398b"
-
-[[files]]
 file = "config/cardinal-components-api.properties"
-hash = "f7e7f346e0724cf9cfb77f44dec2e7d202ea2507729ec7b95ee6a8f089c82982"
+hash = "123e876910e464c8600ec541bbc5f3a756ee206fa81256bdb5a039ecf249cdb8"
 
 [[files]]
 file = "config/chatpatches.json"
@@ -61,16 +57,8 @@ file = "config/farm_and_charm.json"
 hash = "6e1e9104a603088cd97fe92dce2a5197f4b020b32ca9164fcbd50c56568cdfd2"
 
 [[files]]
-file = "config/farmersdelight-common.toml"
-hash = "9fe42eb39cc94c0aa8b34df1f6e76ed29b24679a704fd2091fde4b0fde63c406"
-
-[[files]]
-file = "config/fbp/config.json"
-hash = "33151b9fc04a508b193ee733f7f69366b495ca6186d40ffef0e1385e1667ec84"
-
-[[files]]
 file = "config/ferritecore.mixin.properties"
-hash = "3cc3011619f098fda6ad213a7c4d1468802ff827591a5917c2b7bf3150bfb2ea"
+hash = "6d35d32e7c7928b695f2051a9ab024bec0c0bbf74a9aa777e4cbcf664b3d7d2b"
 
 [[files]]
 file = "config/firstperson.json"
@@ -78,7 +66,7 @@ hash = "6d9d8a3708ccf453fb710f4e10591cedd4d1767acde97c7da7bbc2cd2c4d4101"
 
 [[files]]
 file = "config/forgeconfigapiport.toml"
-hash = "ebeeb3ad6a574d20f2fabaffd46b0cd8cebcfa5cdd63efd3c8faeb26162b6388"
+hash = "53f37e1675295ebfdd51303b4246983855e76f367d7d3b734962e467fad2dbbc"
 
 [[files]]
 file = "config/graves.json"
@@ -86,11 +74,11 @@ hash = "a0506d75f4d3eb244666fe250f556c403a7d98b52a63bf97ea63eeaa665ffd1a"
 
 [[files]]
 file = "config/hardcorerevival-common.toml"
-hash = "4230008fbbe7a59578e1d6d70b571724ebf18cbb2ecf416ea91c23b7e689b2c4"
+hash = "3b252583661ccd1a216520d6e62f17f68dc32b9612ae71328fabbea8a26f5a81"
 
 [[files]]
 file = "config/homeostatic-client.toml"
-hash = "b2e4e6e6401254d2a6179252ca0bb0adbb6275d92544847e70dc7fc2e7952144"
+hash = "c01fc0f18cc18bae25d8482a3f7cbd765772dcd962e983f5e07c05f2d3d7efaa"
 
 [[files]]
 file = "config/immediatelyfast.json"
@@ -98,15 +86,15 @@ hash = "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa"
 
 [[files]]
 file = "config/indium-renderer.properties"
-hash = "184968456cd53b8bb72f8768c1dee16fecc5702357558d7b5c4c05abb796848d"
+hash = "cbf10b2cc75ab85222e2555ec67aa0a4f191fca8986a267ed81ae71f6c4228b1"
 
 [[files]]
 file = "config/iris.properties"
-hash = "39c55c55a3313a2c3f40c5171f9e06d8056888acc494a9c31c1365646368b444"
+hash = "b93bcb1ffb1ee2bac507990f50e17524f531bf81bc44a6ab0cf381245b238ada"
 
 [[files]]
 file = "config/isxander-main-menu-credits.json"
-hash = "848ad817d10df6a9f1785161afd043bf066035426446e9656ad3904920a61a33"
+hash = "12d57389382bf7e3141324a189c2c056dc8eabfd819adcfe4734db27228f3c62"
 
 [[files]]
 file = "config/itemphysiclite-client.json"
@@ -158,43 +146,35 @@ hash = "9b0a7f60429c0026ea544b18201e6953338a95013aa3dd3bdcbda339f6b42cf6"
 
 [[files]]
 file = "config/smallships-client.toml"
-hash = "f44c01da9a381d5dadbc1bafa883a1b5120c930f6b2c368446bbbd73ce41a61a"
+hash = "048f456ff30e0655927ca2d8346134571552eeb28d854ba2edb5a17bc225ec72"
 
 [[files]]
 file = "config/smallships-common.toml"
-hash = "eb7b9ec24aff4561122212908138b709b341f578bd31262e17d9cd9022d0ba17"
+hash = "2ed0e27436616a8e2192aff3225b55d909a5a97b4b02c53a70bcf45219e2dc6f"
 
 [[files]]
 file = "config/sodium-extra-options.json"
 hash = "bcdcee108023c7a5f60dc6bd3c5c4c237b7a20d4c3fb37334a134c424aacfafd"
 
 [[files]]
-file = "config/sodium-fingerprint.json"
-hash = "3ed0888ade6eb9010aff1991d6079ca1a016056ab46e50bfc2b3ace1b887c751"
-
-[[files]]
 file = "config/sound_physics_remastered/occlusion.properties"
-hash = "3f99e34acbcb1d8ba3b0af854b9a6f7af5f8ace70c037c3868ec4fb9b4f8b847"
+hash = "5b11f6ce9c570ca206770fb5ed7d8757465319ef06f67c3f3efa7c15a4596fbd"
 
 [[files]]
 file = "config/sound_physics_remastered/reflectivity.properties"
-hash = "bc029afc200ba2fba522a27245d65c8e5db0f20cd0eddd5873a316054d962923"
+hash = "af4dbe2c1a0a4957261b760e36da7f9e8d546edf6e6a862bb6207afd6c449ca9"
 
 [[files]]
 file = "config/sound_physics_remastered/sound_rates.properties"
-hash = "6977dfb80a6439dbdccdb41d4285a111bb13f62b338602cbfe658d6f8972a13f"
+hash = "69bba1016910a38a1636139eb29679400287d456c60ca3d5e480afb1652651c9"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
-hash = "9573c64dd047712ef1c7ec7f8e2a2b442906f7272eb0c0c73986fc876a3e6235"
+hash = "c69f3672f84fcf1237ae4bd9ecaa9180e746da97c5c0f8bf2bb5dc44e3b16aeb"
 
 [[files]]
 file = "config/tectonic.json"
 hash = "9edbc0a7900f8446e515e3a603eb6dde591b471fed228d69e38417d772eb93c3"
-
-[[files]]
-file = "config/transition.json"
-hash = "60420a41571a4658b91babfa2b47d6fefb7c1766eeea969f51ff98ab34c2431c"
 
 [[files]]
 file = "config/wakes.json"
@@ -210,7 +190,7 @@ hash = "2e27b695bdfb0e8bc647bb1ca4bd7d6f8da95af56baeb1f210934cf1937d29a0"
 
 [[files]]
 file = "licenses/MPL-2.0-NOTICE.txt"
-hash = "01c3edf98af3fdee8dcddb0b9247fb32cac8b8e59aef40cfc788f3e32e162eb7"
+hash = "8248ee3b314dd4111091696ac3f7d32169a353e3fd301e78dafed65fcda41e82"
 
 [[files]]
 file = "mods/accurateblockplacement.pw.toml"
@@ -695,11 +675,6 @@ metafile = true
 [[files]]
 file = "mods/sleep-tight.pw.toml"
 hash = "098ce7c68c06beaab0ff485e818c6ad2ce7240bd7981de5d642471c77d5c9153"
-metafile = true
-
-[[files]]
-file = "mods/sleep-warp.pw.toml"
-hash = "84d772cb7e23223cecc7156935efd7abc69666936a222837a130d87bdfb74e1c"
 metafile = true
 
 [[files]]

@@ -1,12 +1,10 @@
 schematicVersion = 5
-
 [Ship]
 	[Ship.General]
 		shipGeneralCollisionDamage = 7.5
 		shipGeneralCollisionKnockBack = true
 		shipGeneralSailCooldown = 30
 		shipGeneralDoItemDrop = true
-
 		[Ship.General."Fleeing Water Animals"]
 			waterAnimalFleeSpeed = 1.5
 			waterAnimalFleeDistance = 10.0
