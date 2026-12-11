@@ -1,0 +1,158 @@
+name: Tagged pack release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storm-survival-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+      filename: ${{ steps.version.outputs.filename }}
+    steps:
+      - name: Check out tagged source and refs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Verify tag format, version, and approved main ancestry
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          VERSION="${TAG#v}"
+          PACK_VERSION="$(python3 -c 'import tomllib; print(tomllib.load(open("pack.toml", "rb"))["version"])')"
+          test "$VERSION" = "$PACK_VERSION"
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "filename=storm-survival-${VERSION}+mc1.20.1.mrpack" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 1.24.6
+          check-latest: false
+
+      - name: Install pinned Packwiz
+        env:
+          GOBIN: ${{ runner.temp }}/storm-survival-bin
+          GOTOOLCHAIN: local
+        run: go install github.com/packwiz/packwiz@v0.0.0-20261014010756-170b22d78595
+
+      - name: Refresh and check Packwiz index
+        env:
+          PACKWIZ: ${{ runner.temp }}/storm-survival-bin/packwiz
+        run: |
+          "$PACKWIZ" refresh
+          git diff --exit-code -- pack.toml index.toml
+
+      - name: Export and validate the release artifact
+        env:
+          PACKWIZ: ${{ runner.temp }}/storm-survival-bin/packwiz
+          OUTPUT: ${{ runner.temp }}/${{ steps.version.outputs.filename }}
+          PACKWIZ_CACHE: ${{ runner.temp }}/packwiz-cache
+        run: |
+          mkdir -p "$PACKWIZ_CACHE"
+          "$PACKWIZ" modrinth export --cache "$PACKWIZ_CACHE" --output "$OUTPUT"
+          python3 tools/validate_mrpack.py "$OUTPUT" --lock ".github/release-baselines/${{ steps.version.outputs.value }}.json"
+          MRPACK_BASELINE="$OUTPUT" PYTHONPATH=tools python3 -m unittest tools/test_validate_mrpack.py -v
+          printf '%s  %s\n' "$(sha256sum "$OUTPUT" | cut -d' ' -f1)" "$(basename "$OUTPUT")" > "$OUTPUT.sha256"
+
+      - name: Upload the single validated release artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storm-survival-release-${{ steps.version.outputs.value }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/${{ steps.version.outputs.filename }}
+            ${{ runner.temp }}/${{ steps.version.outputs.filename }}.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  github-release:
+    needs: build
+    if: vars.ENABLE_GITHUB_RELEASE == 'true'
+    runs-on: ubuntu-24.04
+    environment: github-release
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tagged changelog
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download the validated artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storm-survival-release-${{ needs.build.outputs.version }}-${{ github.sha }}
+          path: release-assets
+
+      - name: Require public source and create or verify release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+          FILENAME: ${{ needs.build.outputs.filename }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          PRIVATE="$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')"
+          test "$PRIVATE" = false
+          SOURCE_URL="https://github.com/$GITHUB_REPOSITORY/tree/$TAG"
+          curl --fail --silent --show-error --location --output /dev/null "$SOURCE_URL"
+          PACK="release-assets/$FILENAME"
+          CHECKSUM="$PACK.sha256"
+          test -f "$PACK" && test -f "$CHECKSUM"
+          python3 - "$VERSION" "$SOURCE_URL" "$RUNNER_TEMP/release-notes.md" <<'PY'
+          import pathlib, re, sys
+          version, source, output = sys.argv[1:]
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(rf"(?ms)^##\s+{re.escape(version)}\b[^\n]*\n(.*?)(?=^##\s+|\Z)", text)
+          if not match:
+              raise SystemExit("version heading missing from CHANGELOG.md")
+          pathlib.Path(output).write_text(match.group(1).strip() + f"\n\nSource for this version: {source}\n", encoding="utf-8")
+          PY
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" > "$RUNNER_TEMP/existing-release.json" 2>/dev/null; then
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$FILENAME" --pattern "$FILENAME.sha256" --dir "$RUNNER_TEMP/existing-assets"
+            cmp "$PACK" "$RUNNER_TEMP/existing-assets/$FILENAME"
+            cmp "$CHECKSUM" "$RUNNER_TEMP/existing-assets/$FILENAME.sha256"
+            echo "An identical GitHub release already exists; no assets were changed."
+          else
+            gh release create "$TAG" "$PACK" "$CHECKSUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Storm Survival V$VERSION" --notes-file "$RUNNER_TEMP/release-notes.md"
+          fi
+
+  modrinth-draft:
+    needs: build
+    if: vars.ENABLE_MODRINTH_PUBLISH == 'true'
+    runs-on: ubuntu-24.04
+    environment: modrinth-publish
+    permissions:
+      contents: read
+    steps:
+      - name: Check out tagged metadata
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Download the same validated artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storm-survival-release-${{ needs.build.outputs.version }}-${{ github.sha }}
+          path: release-assets
+
+      - name: Create or verify an existing Modrinth draft
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          VERSION: ${{ needs.build.outputs.version }}
+          FILENAME: ${{ needs.build.outputs.filename }}
+          TAG: ${{ github.ref_name }}
+        run: python3 tools/publish_modrinth_draft.py
