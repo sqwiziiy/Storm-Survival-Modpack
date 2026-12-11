@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Positive and negative tests for the frozen 1.0.0 content lock."""
+"""Positive and negative tests for the selected reviewed content lock."""
 
 from __future__ import annotations
 

@@ -125,12 +125,12 @@ class ReleaseArtifactTests(unittest.TestCase):
 
     @patch("release_artifact._request", return_value=(404, b""))
     def test_only_release_lookup_404_means_absent(self, mocked_request) -> None:
-        self.assertIsNone(get_release("owner/repo", "v1.0.0", "test-token"))
+        self.assertIsNone(get_release("owner/repo", f"v{self.metadata['version']}", "test-token"))
 
     @patch("release_artifact._request", side_effect=RuntimeError("GitHub API request failed with HTTP 403; no artifact was selected"))
     def test_non_404_release_lookup_is_not_absence(self, mocked_request) -> None:
         with self.assertRaisesRegex(RuntimeError, "HTTP 403"):
-            get_release("owner/repo", "v1.0.0", "test-token")
+            get_release("owner/repo", f"v{self.metadata['version']}", "test-token")
 
 
 if __name__ == "__main__":
