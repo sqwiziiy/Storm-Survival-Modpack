@@ -1,0 +1,72 @@
+{
+  "archive": {
+    "download_count": 125,
+    "downloads_by_path": {
+      "mods": 121,
+      "resourcepacks": 1,
+      "shaderpacks": 3
+    },
+    "manifest_sha256": "fee50a1b3b8c17f03157a962a86e2593dcd46cc5714bfc80eace4d000c6022d5",
+    "override_count": 48
+  },
+  "overrides": {
+    "overrides/config/Veinminer/blocks.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overrides/config/Veinminer/settings.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overrides/config/animatica.properties": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overrides/config/beachparty.json": "f8f65dbe8bc0f26219a97c50b297306b69d0d53cc3cbd8eb14b9d25983248bb6",
+    "overrides/config/betteroceanmonuments-fabric-1_20.toml": "dbba9af53d8bfb9f46cb4c9ab525a72026ad0a13c36e8dd8efe7398a767c3187",
+    "overrides/config/cardinal-components-api.properties": "123e876910e464c8600ec541bbc5f3a756ee206fa81256bdb5a039ecf249cdb8",
+    "overrides/config/chatpatches.json": "d8b7fd0f6296038d40a3f70812eec2afc9e498284f2475119e80f67fcd656d60",
+    "overrides/config/cinematicweather.json": "32c7e07a52e809fc4b654833f3afa0784931be0fb89002c7a535563b841740b9",
+    "overrides/config/citresewn.json": "dcb9f9dd8184ba8ee7c81e785f677434c7cda2acb925fd3d542e2a361ee78e32",
+    "overrides/config/dynamic_fps.json": "30bf7c21557b8e83356ef043c044d76478b531013a290c97443740b2c7a1b73d",
+    "overrides/config/dynamiccrosshair.json5": "930cf24ed59f7733c2f030a5ea9976ec227da78555d2788063b4bd4655c30d24",
+    "overrides/config/entityculling.json": "e92e6772c4b6ec28b9c179c80831d56d11fc65064591424a120133d397b2ab49",
+    "overrides/config/fallingtree.json": "922a0a06c316eb1f0aba285f5bc59f4421b51b6f861661f3cdab38bbd44e4927",
+    "overrides/config/farm_and_charm.json": "6e1e9104a603088cd97fe92dce2a5197f4b020b32ca9164fcbd50c56568cdfd2",
+    "overrides/config/ferritecore.mixin.properties": "6d35d32e7c7928b695f2051a9ab024bec0c0bbf74a9aa777e4cbcf664b3d7d2b",
+    "overrides/config/firstperson.json": "6d9d8a3708ccf453fb710f4e10591cedd4d1767acde97c7da7bbc2cd2c4d4101",
+    "overrides/config/forgeconfigapiport.toml": "53f37e1675295ebfdd51303b4246983855e76f367d7d3b734962e467fad2dbbc",
+    "overrides/config/graves.json": "a0506d75f4d3eb244666fe250f556c403a7d98b52a63bf97ea63eeaa665ffd1a",
+    "overrides/config/hardcorerevival-common.toml": "3b252583661ccd1a216520d6e62f17f68dc32b9612ae71328fabbea8a26f5a81",
+    "overrides/config/homeostatic-client.toml": "c01fc0f18cc18bae25d8482a3f7cbd765772dcd962e983f5e07c05f2d3d7efaa",
+    "overrides/config/immediatelyfast.json": "f2b7f219198f0a911d04b09f545f2c1256e8d114951443924878dc10963e16aa",
+    "overrides/config/indium-renderer.properties": "cbf10b2cc75ab85222e2555ec67aa0a4f191fca8986a267ed81ae71f6c4228b1",
+    "overrides/config/iris.properties": "b93bcb1ffb1ee2bac507990f50e17524f531bf81bc44a6ab0cf381245b238ada",
+    "overrides/config/isxander-main-menu-credits.json": "12d57389382bf7e3141324a189c2c056dc8eabfd819adcfe4734db27228f3c62",
+    "overrides/config/itemphysiclite-client.json": "e0ab9dbd2ac5ae54053431f22cfd56c0a49f438a3a313e2e40641351477d65ce",
+    "overrides/config/lambdynlights.toml": "326ec0c840e65aedf5c6048ea6016d551be38cf23f692949e105a4a388ad8be7",
+    "overrides/config/midnightlib.json": "57b848fb6d7c03b6124297de49b1e4cb169e74db042c74aecf79f035ae2f3980",
+    "overrides/config/modmenu.json": "e4b230e3eccc42c8b650eebb49945f4d9bde3746e5de2e969a89c18e8c4ef85f",
+    "overrides/config/moonlight-client.json": "c40386376fc147c5ac73a3f8a125c2561f410bd7c6e13b8a61d99dc0e69d6176",
+    "overrides/config/moreculling.toml": "6e68b4b24a232189cdad704fd34f081ca8f1a4ce51d7c4120160cc9eb059def7",
+    "overrides/config/notenoughanimations.json": "59b692e0194eec20f223a9ffbb4305b532b48e53b2393a29625f370f1845a61b",
+    "overrides/config/paxi/datapacks/storm-survival-farmland-compat-0.1.0+mc1.20.1.zip": "0fee6f3d026e61fbfd45dbf5f4265bc71f2108e63edd23d5fe170f94cfb9399f",
+    "overrides/config/paxi/datapacks/storm-survival-runtime-compat-0.1.0+mc1.20.1.zip": "975f8687e17e4ab5018fb79ea87d75becd4b407044a06b6978841a3ba2554d89",
+    "overrides/config/presencefootsteps/updater.json": "1e7c61df09c105e1eeca8cf3dcbdfeb976700e9904bcb3983fc7791adb7fad2e",
+    "overrides/config/presencefootsteps/userconfig.json": "8cf6192eda81b3a27737440cfdedc05c40a8c1b552583114c1aa6fb2673ca907",
+    "overrides/config/rrls.toml": "9b0a7f60429c0026ea544b18201e6953338a95013aa3dd3bdcbda339f6b42cf6",
+    "overrides/config/smallships-client.toml": "048f456ff30e0655927ca2d8346134571552eeb28d854ba2edb5a17bc225ec72",
+    "overrides/config/smallships-common.toml": "2ed0e27436616a8e2192aff3225b55d909a5a97b4b02c53a70bcf45219e2dc6f",
+    "overrides/config/sodium-extra-options.json": "bcdcee108023c7a5f60dc6bd3c5c4c237b7a20d4c3fb37334a134c424aacfafd",
+    "overrides/config/sound_physics_remastered/occlusion.properties": "5b11f6ce9c570ca206770fb5ed7d8757465319ef06f67c3f3efa7c15a4596fbd",
+    "overrides/config/sound_physics_remastered/reflectivity.properties": "af4dbe2c1a0a4957261b760e36da7f9e8d546edf6e6a862bb6207afd6c449ca9",
+    "overrides/config/sound_physics_remastered/sound_rates.properties": "69bba1016910a38a1636139eb29679400287d456c60ca3d5e480afb1652651c9",
+    "overrides/config/sound_physics_remastered/soundphysics.properties": "c69f3672f84fcf1237ae4bd9ecaa9180e746da97c5c0f8bf2bb5dc44e3b16aeb",
+    "overrides/config/tectonic.json": "9edbc0a7900f8446e515e3a603eb6dde591b471fed228d69e38417d772eb93c3",
+    "overrides/config/wakes.json": "57bfc852f69f2cf126d25e3085fc54528e65314dfd3c69ef9da23823bf74c4c4",
+    "overrides/config/yacl.json5": "d26a63d3cdf326412ba86dcc2781060bc53ed6c74ac7808e65325452e264e820",
+    "overrides/licenses/FARMLAND-COMPAT-MIT.txt": "2e27b695bdfb0e8bc647bb1ca4bd7d6f8da95af56baeb1f210934cf1937d29a0",
+    "overrides/licenses/MPL-2.0-NOTICE.txt": "8248ee3b314dd4111091696ac3f7d32169a353e3fd301e78dafed65fcda41e82"
+  },
+  "release": {
+    "fabric-loader": "0.19.5",
+    "minecraft": "1.20.1",
+    "version": "1.0.0"
+  },
+  "reviewed_archive": {
+    "bytes": 67917,
+    "sha256": "10266a890b9812bffb6a250719fe7cc570abeacc7fc2a276828ac4a504485934"
+  },
+  "schema": 1
+}
