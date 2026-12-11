@@ -9,11 +9,15 @@ This source-only notice applies to original release automation source authored
 for Storm Survival:
 
 - .github/workflows/ci.yml
+- .github/workflows/modrinth-draft-recovery.yml
 - .github/workflows/release.yml
 - tools/pack_metadata.py
 - tools/publish_modrinth_draft.py
+- tools/recover_modrinth_draft.py
 - tools/release_artifact.py
 - tools/test_release_artifact.py
+- tools/test_publish_modrinth_draft.py
+- tools/test_recover_modrinth_draft.py
 - tools/test_validate_mrpack.py
 - tools/validate_mrpack.py
 

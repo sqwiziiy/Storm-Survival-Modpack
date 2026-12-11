@@ -64,7 +64,7 @@ jobs:
         run: |
           python3 --version
           python3 tools/validate_mrpack.py "$MRPACK_BASELINE" --lock "$RELEASE_LOCK"
-          python3 -m unittest tools/test_validate_mrpack.py tools/test_release_artifact.py -v
+          python3 -m unittest tools/test_validate_mrpack.py tools/test_release_artifact.py tools/test_publish_modrinth_draft.py tools/test_recover_modrinth_draft.py -v
 
       - name: Write artifact checksum
         env:

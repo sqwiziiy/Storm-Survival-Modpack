@@ -78,7 +78,7 @@ jobs:
           mkdir -p "$PACKWIZ_CACHE"
           "$PACKWIZ" modrinth export --cache "$PACKWIZ_CACHE" --output "$OUTPUT"
           python3 tools/validate_mrpack.py "$OUTPUT" --lock "$RELEASE_LOCK"
-          MRPACK_BASELINE="$OUTPUT" PYTHONPATH=tools python3 -m unittest tools/test_validate_mrpack.py tools/test_release_artifact.py -v
+          MRPACK_BASELINE="$OUTPUT" PYTHONPATH=tools python3 -m unittest tools/test_validate_mrpack.py tools/test_release_artifact.py tools/test_publish_modrinth_draft.py tools/test_recover_modrinth_draft.py -v
 
       - name: Reuse or select one authoritative release artifact
         env:

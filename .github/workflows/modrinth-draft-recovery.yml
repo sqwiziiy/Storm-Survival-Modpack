@@ -1,0 +1,86 @@
+name: Modrinth draft recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Read-only preflight, or explicitly create the V1 draft
+        required: true
+        type: choice
+        default: preflight
+        options:
+          - preflight
+          - create_draft
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storm-survival-modrinth-recovery-SOC4cNtx-1.0.0
+  cancel-in-progress: false
+
+jobs:
+  recover-draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: modrinth-publish
+    permissions:
+      contents: read
+    steps:
+      - name: Check out trusted main publisher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Verify the immutable V1 tag and extract its source
+        id: source
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
+          TAG_COMMIT="$(git rev-parse 'refs/tags/v1.0.0^{commit}')"
+          test "$TAG_COMMIT" = "85b1c2f104dd61a8de3b16244c2552e893c5450d"
+          git merge-base --is-ancestor "$TAG_COMMIT" refs/remotes/origin/main
+          SOURCE_DIR="$RUNNER_TEMP/storm-survival-v1.0.0-source"
+          mkdir -p "$SOURCE_DIR"
+          git archive "$TAG_COMMIT" | tar -x -C "$SOURCE_DIR"
+          echo "tag_commit=$TAG_COMMIT" >> "$GITHUB_OUTPUT"
+          echo "main_commit=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "source_dir=$SOURCE_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Require explicit draft gate for write mode
+        if: inputs.mode == 'create_draft'
+        env:
+          MODE: ${{ inputs.mode }}
+          ENABLE_MODRINTH_PUBLISH: ${{ vars.ENABLE_MODRINTH_PUBLISH }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          test "$MODE" = "create_draft"
+          test "$ENABLE_MODRINTH_PUBLISH" = "true"
+          test "$MODRINTH_PROJECT_ID" = "SOC4cNtx"
+
+      - name: Preflight or create the existing V1 draft
+        env:
+          MODE: ${{ inputs.mode }}
+          ENABLE_MODRINTH_PUBLISH: ${{ vars.ENABLE_MODRINTH_PUBLISH }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SOURCE_DIR: ${{ steps.source.outputs.source_dir }}
+          TAG_COMMIT: ${{ steps.source.outputs.tag_commit }}
+          MAIN_COMMIT: ${{ steps.source.outputs.main_commit }}
+          PYTHONPATH: tools
+        run: |
+          set -euo pipefail
+          python3 tools/recover_modrinth_draft.py \
+            --mode "$MODE" \
+            --source "$SOURCE_DIR" \
+            --output "$RUNNER_TEMP/storm-survival-release-assets" \
+            --tag-commit "$TAG_COMMIT" \
+            --main-commit "$MAIN_COMMIT" \
+            --tag-reachable true
