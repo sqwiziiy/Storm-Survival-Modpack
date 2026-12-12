@@ -58,22 +58,53 @@ def require_public_source(url: str) -> None:
         raise RuntimeError(f"version-matched source URL returned HTTP {error.code}") from None
 
 
-def verify_project(project: dict, configured_id: str) -> None:
+def verify_project_id(project: dict, configured_id: str) -> None:
+    if configured_id != APPROVED_PROJECT_ID:
+        raise RuntimeError("MODRINTH_PROJECT_ID must equal the owner-approved ID SOC4cNtx for this recovery")
+    if not isinstance(project, dict) or project.get("id") != configured_id:
+        actual = project.get("id") if isinstance(project, dict) else None
+        raise RuntimeError(f"project ID mismatch: expected {configured_id}, received {safe_text(actual)}")
+
+
+def _environment_is_client_only(value: object) -> bool:
+    # V2 project environment is an array; an empty array means no project-wide
+    # environment was inferred. The version created below carries the target.
+    return value in (None, [], ["client_only"], "client_only")
+
+
+def verify_project(project: dict, configured_id: str, *, bootstrap: bool = False) -> None:
     print("Modrinth project identity: " + json.dumps({
         "id": safe_text(project.get("id")), "slug": safe_text(project.get("slug")),
         "title": safe_text(project.get("title")), "project_type": safe_text(project.get("project_type")),
     }, ensure_ascii=True))
-    if configured_id != APPROVED_PROJECT_ID:
-        raise RuntimeError("MODRINTH_PROJECT_ID must equal the owner-approved ID SOC4cNtx for this recovery")
-    if project.get("id") != configured_id:
-        raise RuntimeError(f"project ID mismatch: expected {configured_id}, received {safe_text(project.get('id'))}")
-    if project.get("project_type") != "modpack":
-        raise RuntimeError(f"project_type mismatch: expected modpack, received {safe_text(project.get('project_type'))}")
+    verify_project_id(project, configured_id)
     if project.get("slug") != EXPECTED_SLUG or project.get("title") != EXPECTED_TITLE:
         print(f"Review note: current owner-provided identity is {EXPECTED_TITLE!r} / {EXPECTED_SLUG!r}; returned title/slug are diagnostic only.")
     status = project.get("status")
     if status not in {"draft", "approved"}:
         raise RuntimeError(f"project status {safe_text(status)} is not eligible; expected draft or approved")
+    project_type = project.get("project_type")
+    if project_type == "project":
+        if not bootstrap:
+            raise RuntimeError("generic project type is eligible only for a verified empty first-version draft")
+        if status != "draft":
+            raise RuntimeError("generic first-version project must remain draft")
+        if project.get("versions") != []:
+            raise RuntimeError("generic project versions field is not explicitly empty")
+        if project.get("project_types", []) != []:
+            raise RuntimeError("generic project has contradictory modern project_types metadata")
+        loaders = project.get("loaders", [])
+        if not isinstance(loaders, list) or loaders:
+            raise RuntimeError("generic project has contradictory loader metadata")
+        if not _environment_is_client_only(project.get("environment")):
+            raise RuntimeError("generic project has incompatible or ambiguous environment metadata")
+        if project.get("client_side", "unknown") not in {None, "unknown", "required"}:
+            raise RuntimeError("generic project has incompatible legacy client-side metadata")
+        if project.get("server_side", "unknown") not in {None, "unknown", "unsupported"}:
+            raise RuntimeError("generic project has incompatible legacy server-side metadata")
+        return
+    if project_type != "modpack":
+        raise RuntimeError(f"project_type mismatch: expected modpack, received {safe_text(project_type)}")
     environment = project.get("environment")
     if environment is not None:
         safe_env = [safe_text(item, 40) for item in environment] if isinstance(environment, list) else safe_text(environment)
@@ -104,8 +135,30 @@ def file_hashes(path: pathlib.Path) -> tuple[str, str, int]:
 
 
 def primary_file(item: dict) -> dict | None:
-    files = item.get("files", [])
-    return next((entry for entry in files if entry.get("primary")), files[0] if files else None)
+    files = item.get("files", []) if isinstance(item, dict) else []
+    if not isinstance(files, list) or any(not isinstance(entry, dict) for entry in files):
+        return None
+    primary = [entry for entry in files if entry.get("primary") is True]
+    return primary[0] if len(primary) == 1 and len(files) == 1 else None
+
+
+def verify_version_metadata(item: dict, *, project_id: str, version: str, minecraft: str,
+                            filename: str, size: int, sha512: str, expected_status: str | None = None) -> dict:
+    primary = primary_file(item) if isinstance(item, dict) else None
+    game_versions = item.get("game_versions") if isinstance(item, dict) else None
+    loaders = item.get("loaders") if isinstance(item, dict) else None
+    hashes = primary.get("hashes") if primary else None
+    if (not isinstance(item, dict) or not isinstance(item.get("id"), str)
+            or item.get("project_id") != project_id or item.get("version_number") != version
+            or item.get("version_type") != "release"
+            or (expected_status is not None and item.get("status") != expected_status)
+            or item.get("environment") != "client_only"
+            or not isinstance(game_versions, list) or minecraft not in game_versions
+            or not isinstance(loaders, list) or "fabric" not in loaders
+            or not primary or primary.get("filename") != filename or primary.get("size") != size
+            or not isinstance(hashes, dict) or hashes.get("sha512") != sha512):
+        raise RuntimeError("Modrinth version details do not match the requested release metadata and primary file")
+    return primary
 
 
 def require_modrinth_file_identical(file_info: dict, pack_path: pathlib.Path, *, expected_sha256: str, expected_sha512: str) -> None:
@@ -192,19 +245,43 @@ def run(mode: str = "create", *, pack_path: pathlib.Path | None = None, checksum
         source_url = f"https://github.com/{repo}/tree/{urllib.parse.quote(tag, safe='')}"
         require_public_source(source_url)
     _, project = request(f"{API}/project/{urllib.parse.quote(project_id, safe='')}", token=token)
-    verify_project(project, project_id)
+    verify_project_id(project, project_id)
     verify_team_access(project, token)
     _, versions = request(f"{API}/project/{urllib.parse.quote(project_id, safe='')}/version", token=token)
     if not isinstance(versions, list):
         raise RuntimeError("Modrinth version-list response was not an array")
+    if not isinstance(project.get("versions"), list):
+        raise RuntimeError("project response does not contain a complete versions array")
+    if any(not isinstance(item, dict) or item.get("project_id") != project_id or not isinstance(item.get("id"), str)
+           for item in versions):
+        raise RuntimeError("version inventory contains malformed or mismatched project records")
+    listed_ids = {item["id"] for item in versions}
+    project_ids = set(project["versions"])
+    if (any(not isinstance(item, str) for item in project["versions"])
+            or len(listed_ids) != len(versions) or len(project_ids) != len(project["versions"])
+            or listed_ids != project_ids):
+        raise RuntimeError("authenticated version inventory does not match the project's complete versions array")
+    bootstrap = project.get("project_type") == "project"
+    if bootstrap and (project.get("status") != "draft" or project["versions"] or versions):
+        raise RuntimeError("generic project is not an explicitly empty draft; first-version path rejected")
+    verify_project(project, project_id, bootstrap=bootstrap)
+    print("Modrinth preflight evidence: " + json.dumps({
+        "project_status": safe_text(project.get("status")),
+        "project_type": safe_text(project.get("project_type")),
+        "project_versions": len(project["versions"]), "authenticated_versions": len(versions),
+        "bootstrap": bootstrap,
+    }, ensure_ascii=True))
     existing = [item for item in versions if item.get("version_number") == version]
     if len(existing) > 1:
         raise RuntimeError("multiple Modrinth versions already use this version number")
     if existing:
         item = existing[0]
-        primary = primary_file(item)
-        if (item.get("project_id") == project_id and primary and primary.get("filename") == filename
-                and primary.get("size") == size and primary.get("hashes", {}).get("sha512") == sha512):
+        try:
+            primary = verify_version_metadata(item, project_id=project_id, version=version,
+                minecraft=metadata["minecraft"], filename=filename, size=size, sha512=sha512)
+        except RuntimeError:
+            primary = None
+        if primary:
             require_modrinth_file_identical(primary, pack_path, expected_sha256=sha256, expected_sha512=sha512)
             validate(str(pack_path), str(lock_path), str(pack_toml))
             message = f"Existing version {version} is byte-identical; status left unchanged ({safe_text(item.get('status'))})."
@@ -228,12 +305,22 @@ def run(mode: str = "create", *, pack_path: pathlib.Path | None = None, checksum
             + f"\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"primary\"; filename=\"{filename}\"\r\nContent-Type: application/octet-stream\r\n\r\n").encode() \
             + pack_path.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
     _, created = request(f"{API}/version", token=token, method="POST", data=body, content_type=f"multipart/form-data; boundary={boundary}")
-    uploaded = primary_file(created)
-    if (created.get("id") is None or created.get("project_id") != project_id or created.get("version_number") != version
-            or created.get("version_type") != "release" or created.get("status") != "draft" or not uploaded
-            or uploaded.get("filename") != filename or uploaded.get("size") != size
-            or uploaded.get("hashes", {}).get("sha512") != sha512):
-        raise RuntimeError("Modrinth response did not confirm the requested draft and primary file")
+    created_id = created.get("id") if isinstance(created, dict) else None
+    if not isinstance(created_id, str) or not created_id:
+        raise RuntimeError("Modrinth create response omitted the version ID; reconcile inventory before any retry")
+    # Treat POST as only an acknowledgement. Verify the persisted version using
+    # the authenticated read endpoint before considering the upload complete.
+    _, detailed = request(f"{API}/version/{urllib.parse.quote(created_id, safe='')}", token=token)
+    uploaded = verify_version_metadata(detailed, project_id=project_id, version=version,
+        minecraft=metadata["minecraft"], filename=filename, size=size, sha512=sha512, expected_status="draft")
+    if created_id != detailed.get("id"):
+        raise RuntimeError("Modrinth version read-back ID differs from the create response")
+    _, resulting_project = request(f"{API}/project/{urllib.parse.quote(project_id, safe='')}", token=token)
+    verify_project_id(resulting_project, project_id)
+    if (resulting_project.get("project_type") != "modpack"
+            or not isinstance(resulting_project.get("versions"), list)
+            or created_id not in resulting_project["versions"]):
+        raise RuntimeError("created version did not classify the project as a modpack with the version present")
     require_modrinth_file_identical(uploaded, pack_path, expected_sha256=sha256, expected_sha512=sha512)
     print(f"Created draft version {safe_text(created.get('id'))} ({version}, {filename}, {size} bytes, sha256 {sha256}); no moderation submission was requested.")
     return "created"
