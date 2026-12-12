@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 — Unreleased
+## [1.0.0](https://github.com/sqwiziiy/Storm-Survival-Modpack/releases/tag/v1.0.0) — 2026-12-11
 
 Initial release for Minecraft 1.20.1 with Fabric Loader 0.19.5.
 

@@ -159,7 +159,7 @@ The archive includes these three optional client shader files. Their presence do
 - [MakeUp - Ultra Fast](https://modrinth.com/shader/makeup-ultra-fast-shaders) `9.5e`.
 - [Photon Shaders](https://modrinth.com/shader/photon-shader) `v1.3b`.
 
-The manifest has 126 downloads total: 122 mod files, one resource-pack file, and three shader files.
+The manifest has 125 downloads total: 121 mod files, one resource-pack file, and three shader files.
 
 ## Paxi datapacks
 

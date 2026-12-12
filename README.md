@@ -21,7 +21,9 @@ A separate dedicated-server pack is not provided.
 
 ## Installation
 
-Version 1.0.0 is not yet available publicly. Import the release `.mrpack` with [Prism Launcher](https://prismlauncher.org/wiki/help-pages/Zip-import/) or the [Modrinth App](https://support.modrinth.com/en/articles/8802250-modpacks-on-modrinth) once it is published.
+Download version 1.0.0 from [GitHub Releases](https://github.com/sqwiziiy/Storm-Survival-Modpack/releases/tag/v1.0.0) and import the `.mrpack` with [Prism Launcher](https://prismlauncher.org/wiki/help-pages/Zip-import/) or the [Modrinth App](https://support.modrinth.com/en/articles/8802250-modpacks-on-modrinth).
+
+The project is also available on [Modrinth](https://modrinth.com/project/storm-survival-mentality) once approved for public listing. The version-matched [Packwiz source](https://github.com/sqwiziiy/Storm-Survival-Modpack/tree/v1.0.0) is available on GitHub.
 
 [BlazeandCave's Advancements Pack (BACAP)](https://modrinth.com/datapack/blazeandcaves-advancements-pack) is optional and can be installed manually.
 
