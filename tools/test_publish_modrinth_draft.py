@@ -64,6 +64,8 @@ class PublisherTests(unittest.TestCase):
                 return 200, [{"user": {"id": "user-id"}, "accepted": True, "permissions": 1}]
             if url.endswith("/version"):
                 return 200, versions
+            if "/version_file/" in url:
+                raise publisher.ModrinthHTTPError(404)
             if kwargs.get("method") == "POST":
                 raise AssertionError("unexpected version creation")
             raise AssertionError(f"unexpected API request {url}")
@@ -151,6 +153,141 @@ class PublisherTests(unittest.TestCase):
     def test_read_only_preflight_never_posts_and_reports_would_create(self):
         self.assertEqual(self.run_preflight([]), "would-create")
 
+    def test_hash_reconcile_finds_hidden_draft_with_empty_project_aggregate(self):
+        payload = self.pack.read_bytes()
+        primary = {"primary": True, "filename": self.pack.name, "size": len(payload),
+                   "hashes": {"sha512": hashlib.sha512(payload).hexdigest()},
+                   "url": "https://cdn.modrinth.com/test"}
+        hidden = {"id": "hidden-draft-id", "project_id": "SOC4cNtx", "version_number": "1.0.0",
+                  "version_type": "release", "status": "draft", "environment": "client_only",
+                  "game_versions": ["1.20.1"], "loaders": ["fabric"], "files": [primary]}
+        self.project.update(project_type="project", environment=[], versions=[])
+        methods = []
+
+        def fake(url, **kwargs):
+            methods.append(kwargs.get("method", "GET"))
+            if url.endswith("/project/SOC4cNtx"):
+                return 200, self.project
+            if url.endswith("/user"):
+                return 200, {"id": "user-id"}
+            if url.endswith("/team/team-id/members"):
+                return 200, [{"user": {"id": "user-id"}, "accepted": True, "permissions": 1}]
+            if url.endswith("/project/SOC4cNtx/version"):
+                return 200, []
+            if "/version_file/" in url and "algorithm=sha1" in url:
+                return 200, hidden
+            if "/version_file/" in url:
+                raise publisher.ModrinthHTTPError(404)
+            if url.endswith("/version/hidden-draft-id"):
+                return 200, hidden
+            raise AssertionError(f"unexpected API request {url}")
+
+        validated = []
+        def validate_download(path, lock, pack_toml):
+            validated.append(Path(path).read_bytes())
+            return {"version": "1.0.0"}
+
+        response = io.BytesIO(payload)
+        response.status = 200
+        with patch.object(publisher, "request", side_effect=fake):
+            with patch.object(publisher, "validate", side_effect=validate_download):
+                with patch.object(publisher.urllib.request, "urlopen", return_value=response):
+                    result = publisher.run("reconcile", pack_path=self.pack, checksum_path=self.sidecar,
+                        lock_path=self.lock, pack_toml=self.pack_toml, changelog_path=self.changelog,
+                        source_url="https://example.invalid/source")
+        self.assertEqual(result, "identical")
+        self.assertEqual(set(methods), {"GET"})
+        self.assertEqual(validated, [payload, payload])
+
+    def test_hash_reconcile_404_is_unresolved_and_read_only(self):
+        self.project.update(project_type="project", environment=[], versions=[])
+        methods = []
+
+        def fake(url, **kwargs):
+            methods.append(kwargs.get("method", "GET"))
+            if url.endswith("/project/SOC4cNtx"):
+                return 200, self.project
+            if url.endswith("/user"):
+                return 200, {"id": "user-id"}
+            if url.endswith("/team/team-id/members"):
+                return 200, [{"user": {"id": "user-id"}, "accepted": True, "permissions": 1}]
+            if url.endswith("/project/SOC4cNtx/version"):
+                return 200, []
+            if "/version_file/" in url:
+                raise publisher.ModrinthHTTPError(404)
+            raise AssertionError(f"unexpected API request {url}")
+
+        with patch.object(publisher, "request", side_effect=fake):
+            result = publisher.run("reconcile", pack_path=self.pack, checksum_path=self.sidecar,
+                lock_path=self.lock, pack_toml=self.pack_toml, changelog_path=self.changelog,
+                source_url="https://example.invalid/source")
+        self.assertEqual(result, "unresolved-no-hash-match")
+        self.assertEqual(set(methods), {"GET"})
+        self.assertEqual(len([m for m in methods if m == "GET"]), 6)
+
+    def test_hash_reconcile_refuses_foreign_project_without_disclosing_details(self):
+        foreign = {"id": "foreign-version-id", "project_id": "FOREIGN-PROJECT-ID"}
+        output = io.StringIO()
+        with patch.object(publisher, "request", side_effect=publisher.ModrinthHTTPError(404)):
+            with self.assertRaisesRegex(RuntimeError, "outside the owner-approved project"):
+                with patch("sys.stdout", output):
+                    publisher.verify_hash_match(foreign, project_id="SOC4cNtx", token="offline-placeholder",
+                        pack_path=self.pack, filename=self.pack.name, version="1.0.0", minecraft="1.20.1",
+                        sha1=hashlib.sha1(self.pack.read_bytes()).hexdigest(),
+                        sha256=hashlib.sha256(self.pack.read_bytes()).hexdigest(),
+                        sha512=hashlib.sha512(self.pack.read_bytes()).hexdigest(),
+                        lock_path=self.lock, pack_toml=self.pack_toml)
+        self.assertNotIn("FOREIGN-PROJECT-ID", output.getvalue())
+
+    def test_hash_lookup_http_403_fails_without_retry(self):
+        digest = hashlib.sha512(self.pack.read_bytes()).hexdigest()
+        with patch.object(publisher, "request", side_effect=publisher.ModrinthHTTPError(403)) as request:
+            with self.assertRaisesRegex(publisher.ModrinthHTTPError, "HTTP 403"):
+                publisher.lookup_version_by_hash("offline-placeholder", digest, "sha512")
+        request.assert_called_once()
+
+    def test_hash_lookup_retries_transient_server_errors_only(self):
+        digest = hashlib.sha512(self.pack.read_bytes()).hexdigest()
+        with patch.object(publisher, "request", side_effect=[publisher.ModrinthHTTPError(503), (200, {"id": "v"})]) as request:
+            with patch.object(publisher.time, "sleep") as sleep:
+                self.assertEqual(publisher.lookup_version_by_hash("offline-placeholder", digest, "sha512"), {"id": "v"})
+        self.assertEqual(request.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    def test_hash_lookup_respects_long_retry_after_without_retrying_early(self):
+        digest = hashlib.sha512(self.pack.read_bytes()).hexdigest()
+        with patch.object(publisher, "request", side_effect=publisher.ModrinthHTTPError(429, "30")) as request:
+            with patch.object(publisher.time, "sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "Retry-After exceeds"):
+                    publisher.lookup_version_by_hash("offline-placeholder", digest, "sha512")
+        request.assert_called_once()
+        sleep.assert_not_called()
+
+    def test_hash_match_wrong_version_or_status_fails_closed(self):
+        payload = self.pack.read_bytes()
+        for version, status in (("1.0.1", "draft"), ("1.0.0", "listed")):
+            wrong = {"id": "version-id", "project_id": "SOC4cNtx", "version_number": version,
+                     "version_type": "release", "status": status, "environment": "client_only",
+                     "game_versions": ["1.20.1"], "loaders": ["fabric"], "files": []}
+            with self.subTest(version=version, status=status):
+                with self.assertRaisesRegex(RuntimeError, "unexpected version/status"):
+                    publisher.verify_hash_match(wrong, project_id="SOC4cNtx", token="offline-placeholder",
+                        pack_path=self.pack, filename=self.pack.name, version="1.0.0", minecraft="1.20.1",
+                        sha1=hashlib.sha1(payload).hexdigest(),
+                        sha256=hashlib.sha256(payload).hexdigest(), sha512=hashlib.sha512(payload).hexdigest(),
+                        lock_path=self.lock, pack_toml=self.pack_toml)
+
+    def test_reconciled_file_byte_mismatch_is_rejected(self):
+        response = io.BytesIO(b"different bytes")
+        response.status = 200
+        file_info = {"url": "https://cdn.modrinth.com/test"}
+        with patch.object(publisher.urllib.request, "urlopen", return_value=response):
+            with self.assertRaisesRegex(RuntimeError, "not byte-identical"):
+                publisher.download_and_validate_modrinth_file(file_info, self.pack, self.root / "downloaded.mrpack",
+                    expected_sha256=hashlib.sha256(self.pack.read_bytes()).hexdigest(),
+                    expected_sha512=hashlib.sha512(self.pack.read_bytes()).hexdigest(),
+                    lock_path=self.lock, pack_toml=self.pack_toml)
+
     def test_generic_empty_draft_preflight_uses_explicit_empty_inventories(self):
         self.project.update(project_type="project", environment=[], versions=[])
         self.assertEqual(self.run_preflight([]), "would-create")
@@ -180,7 +317,7 @@ class PublisherTests(unittest.TestCase):
             "hashes": {"sha512": hashlib.sha512(data).hexdigest()}, "url": "https://cdn.modrinth.com/test",
         }]}]
         with patch.object(publisher, "request", side_effect=self.api(version)):
-            with patch.object(publisher, "require_modrinth_file_identical") as identical:
+            with patch.object(publisher, "download_and_validate_modrinth_file") as identical:
                 self.assertEqual(publisher.run("preflight", pack_path=self.pack, checksum_path=self.sidecar,
                     lock_path=self.lock, pack_toml=self.pack_toml, changelog_path=self.changelog,
                     source_url="https://example.invalid/source"), "identical")
@@ -195,7 +332,7 @@ class PublisherTests(unittest.TestCase):
                     "version_type": "release", "status": "draft", "environment": "client_only",
                     "game_versions": ["1.20.1"], "loaders": ["fabric"], "files": [primary]}
         initial = dict(self.project, project_type="project", environment=[], versions=[], loaders=[])
-        post_project = dict(self.project, project_type="modpack", environment=["client_only"], versions=["version-id"])
+        post_project = dict(self.project, project_type="project", environment=[], versions=[])
         project_reads = 0
 
         def fake(url, **kwargs):
@@ -209,6 +346,8 @@ class PublisherTests(unittest.TestCase):
                 return 200, [{"user": {"id": "user-id"}, "accepted": True, "permissions": 1}]
             if url.endswith("/project/SOC4cNtx/version"):
                 return 200, []
+            if "/version_file/" in url:
+                raise publisher.ModrinthHTTPError(404)
             if url.endswith("/version") and kwargs.get("method") == "POST":
                 data = kwargs["data"]
                 self.assertIn(b'"environment":"client_only"', data)
@@ -220,12 +359,14 @@ class PublisherTests(unittest.TestCase):
                 return 200, detailed
             raise AssertionError(f"unexpected API request {url}")
 
+        response = io.BytesIO(payload)
+        response.status = 200
         with patch.object(publisher, "request", side_effect=fake):
-            with patch.object(publisher, "require_modrinth_file_identical") as identical:
+            with patch.object(publisher.urllib.request, "urlopen", return_value=response) as download:
                 self.assertEqual(publisher.run("create", pack_path=self.pack, checksum_path=self.sidecar,
                     lock_path=self.lock, pack_toml=self.pack_toml, changelog_path=self.changelog,
                     source_url="https://example.invalid/source"), "created")
-                identical.assert_called_once()
+                download.assert_called_once()
 
     def test_created_version_with_wrong_environment_is_rejected(self):
         with self.assertRaisesRegex(RuntimeError, "version details"):

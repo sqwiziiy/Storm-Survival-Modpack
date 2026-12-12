@@ -73,14 +73,15 @@ def recover(mode: str, source: pathlib.Path, output: pathlib.Path, *, tag_commit
     require_public_source(url)
     # The publisher code and secret come from the trusted main checkout; all
     # release metadata, changelog, Packwiz root, and lock come from the tag.
-    return publish(mode, pack_path=pack, checksum_path=sidecar, lock_path=lock,
+    publish_mode = mode if mode in {"preflight", "reconcile"} else "create"
+    return publish(publish_mode, pack_path=pack, checksum_path=sidecar, lock_path=lock,
                    pack_toml=source / "pack.toml", changelog_path=source / "CHANGELOG.md",
                    source_url=url)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("preflight", "create_draft"), default="preflight")
+    parser.add_argument("--mode", choices=("preflight", "reconcile", "create_draft"), default="preflight")
     parser.add_argument("--source", type=pathlib.Path, required=True)
     parser.add_argument("--output", type=pathlib.Path, required=True)
     parser.add_argument("--tag-commit", required=True)
@@ -89,7 +90,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.mode == "create_draft" and os.environ.get("ENABLE_MODRINTH_PUBLISH", "false").lower() != "true":
         raise RuntimeError("draft creation requires ENABLE_MODRINTH_PUBLISH=true")
-    mode = "preflight" if args.mode == "preflight" else "create"
+    mode = args.mode if args.mode in {"preflight", "reconcile"} else "create"
     return_value = recover(mode, args.source, args.output, tag_commit=args.tag_commit,
                            main_commit=args.main_commit, reachable=args.tag_reachable == "true")
     print(f"Recovery mode completed: {return_value}")

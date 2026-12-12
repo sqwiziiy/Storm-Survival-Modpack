@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Read-only preflight, or explicitly create the V1 draft
+        description: Read-only preflight, reconcile the uploaded file by hash, or explicitly create the V1 draft
         required: true
         type: choice
         default: preflight
         options:
           - preflight
+          - reconcile
           - create_draft
 
 permissions:
